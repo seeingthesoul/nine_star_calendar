@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>玄空飛星萬年曆 · 流年流月流日流時</title>
+<title>玄空飛星萬年曆</title>
 <style>
   :root {
-    --bg: #F7F5F0;
-    --card: #FFFFFF;
-    --ink: #1F2328;
-    --mute: #6B7280;
-    --light-mute: #9CA3AF;
-    --unit: #8C857B;
-    --line: #E7E2D8;
-    --accent: #B43B2A;
-    --accent-soft: #FEF2F2;
-    --gold: #B8860B;
-    --gold-soft: #FFFBEB;
-    --weekend: #B43B2A;
-    --shadow: 0 2px 12px rgba(28, 25, 23, 0.045);
-    --radius-lg: 16px;
-    --radius-md: 12px;
+    --bg: #f7f4ee;
+    --card: #ffffff;
+    --ink: #1f2328;
+    --mute: #6b7280;
+    --light-mute: #9ca3af;
+    --unit: #8c857b;
+    --line: #e8e1d5;
+    --accent: #b4472b;
+    --accent-soft: #fef2f2;
+    --gold-border: #eab308;
+    --gold-soft: #fefce8;
+    --weekend: #b4472b;
+    --shadow: 0 2px 10px rgba(28, 25, 23, 0.045);
+    --radius-lg: 14px;
+    --radius-md: 11px;
     --radius-sm: 8px;
 
     /* 嚴格五行配色系統 */
-    --water-text: #1D4ED8; --water-bg: #EFF6FF; --water-bd: #BFDBFE; --water-solid: #2563EB;
-    --wood-text:  #15803D; --wood-bg:  #F0FDF4; --wood-bd:  #BBF7D0; --wood-solid:  #16A34A;
-    --fire-text:  #DC2626; --fire-bg:  #FEF2F2; --fire-bd:  #FECACA; --fire-solid:  #DC2626;
-    --earth-text: #7C4A1E; --earth-bg: #F5ECE2; --earth-bd: #D9BEA0; --earth-solid: #8B5A2B;
-    --metal-text: #C68A00; --metal-bg: #FEFCE8; --metal-bd: #FDE047; --metal-solid: #D99B00;
+    --water-text: #2563eb; --water-bg: #e0edff; --water-bd: #93c5fd; --water-solid: #2563eb; --water-solid-txt: #ffffff;
+    --wood-text:  #15803d; --wood-bg:  #dcfce7; --wood-bd:  #86efac; --wood-solid:  #16a34a; --wood-solid-txt:  #ffffff;
+    --fire-text:  #dc2626; --fire-bg:  #fee2e2; --fire-bd:  #fca5a5; --fire-solid:  #dc2626; --fire-solid-txt:  #ffffff;
+    --earth-text: #854d0e; --earth-bg: #f2e6d0; --earth-bd: #d4b483; --earth-solid: #9a5b13; --earth-solid-txt: #ffffff;
+    --metal-text: #b47d00; --metal-bg: #fef9c3; --metal-bd: #facc15; --metal-solid: #eab308; --metal-solid-txt: #422006;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -37,7 +37,7 @@
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
@@ -45,15 +45,15 @@
   a { color: inherit; text-decoration: none; }
 
   .app {
-    max-width: 1120px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 12px 12px 48px;
+    padding: 10px 10px 44px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
   @media (min-width: 768px) {
-    .app { padding: 20px 20px 56px; gap: 16px; }
+    .app { padding: 18px 20px 56px; gap: 15px; }
   }
 
   /* 通用卡片 */
@@ -62,20 +62,20 @@
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
-    padding: 14px;
+    padding: 12px;
   }
   @media (min-width: 768px) {
-    .card { padding: 18px 20px; }
+    .card { padding: 16px 18px; }
   }
 
   /* 按鈕與選單 */
   button, select {
     font: inherit;
     color: var(--ink);
-    background: #FFFFFF;
+    background: #ffffff;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    transition: all 0.15s ease;
+    border-radius: 9px;
+    transition: all 0.14s ease;
   }
   button {
     cursor: pointer;
@@ -83,49 +83,48 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    padding: 6px 10px;
+    padding: 5px 10px;
     font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
   }
-  button:hover { background: #F5F2EB; border-color: #D6CFC2; }
+  button:hover { background: #f5f2eb; border-color: #d6cfc2; }
   button:active { transform: scale(0.97); }
   button.primary {
     background: var(--accent);
-    color: #FFFFFF;
+    color: #ffffff;
     border-color: var(--accent);
   }
-  button.primary:hover { background: #962E20; border-color: #962E20; }
+  button.primary:hover { background: #963720; border-color: #963720; }
   button.ghost {
     background: transparent;
     border-color: transparent;
     color: var(--mute);
   }
-  button.ghost:hover { background: #F2EFE8; color: var(--ink); }
+  button.ghost:hover { background: #f2efe8; color: var(--ink); }
   button.icon-btn {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     padding: 0;
     font-size: 16px;
-    border-radius: 9px;
+    border-radius: 8px;
   }
   select {
-    padding: 6px 24px 6px 10px;
+    padding: 5px 22px 5px 8px;
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 8px center;
+    background-position: right 6px center;
   }
-  select:hover { border-color: #D6CFC2; background-color: #FAF8F4; }
   select:focus { outline: none; border-color: var(--accent); }
 
   /* 分段切換器 */
   .segmented {
     display: inline-flex;
-    background: #EFECE5;
+    background: #efece5;
     padding: 2px;
     border-radius: 9px;
     gap: 2px;
@@ -140,7 +139,7 @@
     font-weight: 500;
   }
   .segmented button.active {
-    background: #FFFFFF;
+    background: #ffffff;
     color: var(--ink);
     font-weight: 600;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
@@ -150,25 +149,25 @@
   .pill {
     display: inline-flex;
     align-items: center;
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 600;
-    background: #F2EFE8;
+    background: #f2efe8;
     color: var(--mute);
     white-space: nowrap;
   }
   .pill.accent { background: var(--accent-soft); color: var(--accent); }
   .pill.green  { background: var(--wood-bg); color: var(--wood-text); }
   .pill.blue   { background: var(--water-bg); color: var(--water-text); }
-  .pill.amber  { background: var(--gold-soft); color: var(--gold); border: 1px solid #FDE68A; }
-  .pill.dg-best  { background: #B43B2A; color: #FFFFFF; }
-  .pill.dg-good  { background: #15803D; color: #FFFFFF; }
-  .pill.dg-mid   { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
-  .pill.dg-avoid { background: #E5E7EB; color: #374151; }
-  .pill.dg-bad   { background: #1F2937; color: #F9FAFB; }
+  .pill.amber  { background: var(--metal-bg); color: var(--metal-text); border: 1px solid var(--metal-bd); }
+  .pill.dg-best  { background: #b4472b; color: #ffffff; }
+  .pill.dg-good  { background: #15803d; color: #ffffff; }
+  .pill.dg-mid   { background: #fef9c3; color: #854d0e; border: 1px solid #facc15; }
+  .pill.dg-avoid { background: #e5e7eb; color: #374151; }
+  .pill.dg-bad   { background: #1f2937; color: #f9fafb; }
 
-  /* 五行配色類別 */
+  /* 嚴格五行配色類別 */
   .el-1 { background: var(--water-bg); color: var(--water-text); --el-bd: var(--water-bd); }
   .el-2 { background: var(--earth-bg); color: var(--earth-text); --el-bd: var(--earth-bd); }
   .el-3 { background: var(--wood-bg);  color: var(--wood-text);  --el-bd: var(--wood-bd); }
@@ -189,99 +188,115 @@
   .txt-8 { color: var(--earth-text); }
   .txt-9 { color: var(--fire-text); }
 
-  .solid-1 { background: var(--water-solid); color: #FFFFFF; }
-  .solid-2 { background: var(--earth-solid); color: #FFFFFF; }
-  .solid-3 { background: var(--wood-solid);  color: #FFFFFF; }
-  .solid-4 { background: var(--wood-solid);  color: #FFFFFF; }
-  .solid-5 { background: var(--earth-solid); color: #FFFFFF; }
-  .solid-6 { background: var(--metal-solid); color: #FFFFFF; }
-  .solid-7 { background: var(--metal-solid); color: #FFFFFF; }
-  .solid-8 { background: var(--earth-solid); color: #FFFFFF; }
-  .solid-9 { background: var(--fire-solid);  color: #FFFFFF; }
+  .solid-1 { background: var(--water-solid); color: var(--water-solid-txt); }
+  .solid-2 { background: var(--earth-solid); color: var(--earth-solid-txt); }
+  .solid-3 { background: var(--wood-solid);  color: var(--wood-solid-txt); }
+  .solid-4 { background: var(--wood-solid);  color: var(--wood-solid-txt); }
+  .solid-5 { background: var(--earth-solid); color: var(--earth-solid-txt); }
+  .solid-6 { background: var(--metal-solid); color: var(--metal-solid-txt); }
+  .solid-7 { background: var(--metal-solid); color: var(--metal-solid-txt); }
+  .solid-8 { background: var(--earth-solid); color: var(--earth-solid-txt); }
+  .solid-9 { background: var(--fire-solid);  color: var(--fire-solid-txt); }
 
-  /* 1. 頂部導覽列 */
+  /* 1. 極簡單行頂部列 */
   .top-bar {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 2px;
+    gap: 8px;
+    padding: 0 2px;
+    min-height: 36px;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    min-width: 0;
   }
   .brand-seal {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
     background: var(--accent);
-    color: #FFFFFF;
-    font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
-    font-size: 19px;
+    color: #ffffff;
+    font-size: 15px;
     font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 6px rgba(180, 59, 42, 0.25);
+    box-shadow: 0 2px 5px rgba(180, 71, 43, 0.25);
     flex-shrink: 0;
   }
   .brand h1 {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
     margin: 0;
     letter-spacing: 0.5px;
-    line-height: 1.2;
+    white-space: nowrap;
   }
-  .brand-sub {
-    font-size: 11px;
-    color: var(--mute);
-    margin-top: 2px;
-  }
-  .nav-pills {
+  .top-actions {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+    flex-shrink: 0;
   }
-  .nav-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 6px 11px;
-    border-radius: 999px;
+  .tools-wrap { position: relative; }
+  .top-btn {
+    padding: 5px 10px;
     font-size: 12px;
     font-weight: 600;
+    border-radius: 9px;
+    background: #ffffff;
     border: 1px solid var(--line);
-    background: #FFFFFF;
     color: var(--ink);
-    transition: all 0.15s ease;
   }
-  .nav-pill:hover {
-    border-color: var(--gold);
-    background: var(--gold-soft);
-    color: #7C5806;
+  .top-btn.active {
+    border-color: var(--metal-bd);
+    background: var(--metal-bg);
+    color: #7c5800;
   }
-  .nav-pill.current {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #FFFFFF;
-    cursor: default;
+  .tools-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 186px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(28, 25, 23, 0.14);
+    padding: 6px;
+    display: none;
+    flex-direction: column;
+    gap: 3px;
+    z-index: 60;
   }
+  .tools-popover.open { display: flex; }
+  .tools-popover a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    transition: background 0.14s;
+  }
+  .tools-popover a:hover {
+    background: var(--metal-bg);
+    color: #7c5800;
+  }
+  .tools-popover .ext-arrow { font-size: 11px; color: var(--light-mute); }
 
   /* 設定抽屜 */
   .settings-drawer {
     overflow: hidden;
     max-height: 0;
     opacity: 0;
-    transition: max-height 0.25s ease, opacity 0.2s ease;
+    transition: max-height 0.24s ease, opacity 0.18s ease;
   }
-  .settings-drawer.open {
-    max-height: 400px;
-    opacity: 1;
-  }
+  .settings-drawer.open { max-height: 320px; opacity: 1; }
   .settings-inner {
     background: var(--card);
     border: 1px solid var(--line);
@@ -297,68 +312,42 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 18px;
+    gap: 10px 16px;
   }
-  .setting-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .setting-label {
-    color: var(--mute);
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .chk-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
-    font-size: 12px;
-    color: var(--ink);
-    user-select: none;
-  }
-  .chk-label input {
-    width: 15px;
-    height: 15px;
-    accent-color: var(--accent);
-    cursor: pointer;
-  }
+  .setting-group { display: flex; align-items: center; gap: 6px; }
+  .setting-label { color: var(--mute); font-size: 12px; font-weight: 600; }
   .setting-note {
     font-size: 12px;
     color: var(--mute);
-    background: #FAF8F4;
+    background: #faf8f4;
     border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 8px 10px;
-    line-height: 1.55;
+    padding: 7px 10px;
+    line-height: 1.5;
   }
 
-  /* 2. 精簡置頂月曆 */
+  /* 2. 瘦身置頂月曆 */
   .cal-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 6px;
+    margin-bottom: 8px;
   }
   .cal-nav-left, .cal-nav-right {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
   .cal-body-wrap {
     overflow: hidden;
-    transition: max-height 0.28s ease, opacity 0.22s ease;
-    max-height: 760px;
+    transition: max-height 0.26s ease, opacity 0.2s ease;
+    max-height: 680px;
     opacity: 1;
   }
-  .cal-body-wrap.collapsed {
-    max-height: 0;
-    opacity: 0;
-  }
+  .cal-body-wrap.collapsed { max-height: 0; opacity: 0; }
   .cal-weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -366,9 +355,9 @@
     font-size: 12px;
     font-weight: 600;
     color: var(--mute);
-    padding-bottom: 6px;
+    padding-bottom: 5px;
     border-bottom: 1px solid var(--line);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .cal-weekdays span:first-child,
   .cal-weekdays span:last-child { color: var(--weekend); }
@@ -376,7 +365,7 @@
   .cal-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
+    gap: 3px;
   }
   .cal-cell {
     position: relative;
@@ -384,139 +373,118 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 5px 2px;
-    min-height: 54px;
-    border-radius: 10px;
+    padding: 4px 2px;
+    min-height: 52px;
+    border-radius: 9px;
     border: 1.5px solid transparent;
     cursor: pointer;
     transition: background 0.14s, border-color 0.14s;
     user-select: none;
   }
   @media (min-width: 768px) {
-    .cal-cell { min-height: 60px; padding: 6px 4px; }
+    .cal-cell { min-height: 58px; padding: 5px 4px; }
   }
-  .cal-cell:hover { background: #FAF8F4; }
+  .cal-cell:hover { background: #faf8f4; }
   .cal-cell.muted { opacity: 0.34; }
   .cal-cell.selected {
-    border-color: var(--gold);
+    border-color: var(--gold-border);
     background: var(--gold-soft);
-    box-shadow: 0 2px 8px rgba(184, 134, 11, 0.14);
-  }
-  .cal-cell.selected::after {
-    content: "";
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--gold);
+    box-shadow: 0 2px 7px rgba(234, 179, 8, 0.16);
   }
   .cal-cell.today::before {
     content: "";
     position: absolute;
-    top: 5px;
-    left: 5px;
+    top: 4px;
+    left: 4px;
     width: 5px;
     height: 5px;
     border-radius: 50%;
     background: var(--accent);
   }
-  .cal-row1 {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    line-height: 1.15;
-  }
   .cal-day-num {
     font-size: 15px;
     font-weight: 700;
+    line-height: 1.15;
     color: var(--ink);
   }
   .cal-cell.weekend .cal-day-num { color: var(--weekend); }
-  .cal-term-mini {
-    font-size: 9px;
-    font-weight: 700;
-    color: #BE185D;
-    background: #FCE7F3;
-    padding: 0 3px;
-    border-radius: 3px;
-    line-height: 1.35;
-  }
-  .cal-lunar {
+  .cal-sub-line {
     font-size: 10px;
     color: var(--mute);
     line-height: 1.25;
     margin-top: 1px;
     white-space: nowrap;
   }
+  .cal-term-pill {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    color: #be185d;
+    background: #fce7f3;
+    padding: 0 4px;
+    border-radius: 4px;
+    line-height: 1.35;
+    margin-top: 1px;
+  }
   .cal-gz {
     font-size: 10px;
-    color: var(--light-mute);
-    line-height: 1.15;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-top: 1px;
   }
 
-  /* 選中日期摘要條 */
+  /* 選中日期與時間摘要條 */
   .date-summary {
-    margin-top: 12px;
-    padding-top: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
     border-top: 1px solid var(--line);
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    flex-direction: column;
+    gap: 8px;
   }
-  .date-info-btn {
-    flex: 1 1 280px;
+  @media (min-width: 768px) {
+    .date-summary {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  .date-info-col {
     display: flex;
     flex-direction: column;
     gap: 5px;
-    text-align: left;
-    padding: 6px 8px;
-    margin: -6px -8px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: background 0.15s ease;
+    min-width: 0;
   }
-  .date-info-btn:hover { background: #FAF8F4; }
   .date-title-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
-  .date-title {
-    font-size: 17px;
-    font-weight: 700;
-    margin: 0;
-  }
-  .lunar-line {
-    font-size: 12px;
-    color: var(--mute);
-  }
-  .summary-tags {
-    display: flex;
-    flex-wrap: wrap;
+  .date-title { font-size: 15px; font-weight: 700; margin: 0; }
+  .lunar-line { font-size: 12px; color: var(--mute); }
+  .summary-pill-btn {
+    align-self: flex-start;
+    display: inline-flex;
     align-items: center;
     gap: 5px;
-    margin-top: 1px;
-  }
-  .open-card-btn {
-    background: var(--gold-soft);
-    border-color: #EBD494;
-    color: #8A6100;
-    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--metal-bg);
+    border: 1px solid var(--metal-bd);
+    color: #7c5800;
     font-size: 12px;
-    padding: 5px 10px;
+    font-weight: 600;
+    white-space: normal;
+    text-align: left;
+    line-height: 1.35;
   }
-  .open-card-btn:hover { background: #FEF3C7; border-color: var(--gold); }
+  .summary-pill-btn:hover { background: #fef08a; border-color: #eab308; }
   .time-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
 
   /* 晚子時提示膠囊 */
@@ -525,13 +493,13 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 7px 14px;
+    padding: 6px 12px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
-    background: #FFF7ED;
-    color: #9A3412;
-    border: 1px solid #FED7AA;
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fed7aa;
     margin: 0 auto;
     width: fit-content;
     max-width: 100%;
@@ -539,16 +507,16 @@
   }
   .late-zi-banner.show { display: inline-flex; }
   .late-zi-banner.next-day {
-    background: #EFF6FF;
-    color: #1D4ED8;
-    border-color: #BFDBFE;
+    background: var(--water-bg);
+    color: var(--water-text);
+    border-color: var(--water-bd);
   }
 
   /* 3. 四柱干支卡片 */
   .pillars-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    gap: 7px;
   }
   .pillar-card {
     background: var(--card);
@@ -556,7 +524,7 @@
     border-radius: var(--radius-md);
     box-shadow: var(--shadow);
     text-align: center;
-    padding: 10px 4px;
+    padding: 9px 4px;
   }
   .pillar-label {
     display: block;
@@ -566,7 +534,7 @@
   }
   .pillar-val {
     display: block;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 700;
     letter-spacing: 1px;
   }
@@ -577,20 +545,20 @@
     margin-left: 1px;
   }
   @media (min-width: 768px) {
-    .pillar-val { font-size: 23px; letter-spacing: 2px; }
+    .pillar-val { font-size: 22px; letter-spacing: 2px; }
   }
 
-  /* 4. 緊湊 13 格時辰選擇列 */
+  /* 4. 超緊湊 13 格時辰選擇列 */
   .hours-wrap {
     display: flex;
     gap: 5px;
     overflow-x: auto;
     padding: 2px 1px 4px;
     scrollbar-width: thin;
-    scrollbar-color: #D6CFC2 transparent;
+    scrollbar-color: #d6cfc2 transparent;
   }
   .hours-wrap::-webkit-scrollbar { height: 4px; }
-  .hours-wrap::-webkit-scrollbar-thumb { background: #D6CFC2; border-radius: 99px; }
+  .hours-wrap::-webkit-scrollbar-thumb { background: #d6cfc2; border-radius: 99px; }
 
   .hour-card {
     flex: 0 0 auto;
@@ -599,7 +567,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 6px 2px;
+    padding: 5px 2px;
     border-radius: 10px;
     background: var(--card);
     border: 1.5px solid var(--line);
@@ -610,16 +578,16 @@
   @media (min-width: 860px) {
     .hours-wrap {
       display: grid;
-      grid-template-columns: repeat(13, 1fr);
+      grid-template-columns: repeat(13, minmax(0, 1fr));
       overflow-x: visible;
     }
     .hour-card { min-width: 0; }
   }
-  .hour-card:hover { border-color: #D6CFC2; background: #FAF8F4; }
+  .hour-card:hover { border-color: #d6cfc2; background: #faf8f4; }
   .hour-card.active {
-    border-color: var(--gold);
+    border-color: var(--gold-border);
     background: var(--gold-soft);
-    box-shadow: 0 1px 6px rgba(184, 134, 11, 0.14);
+    box-shadow: 0 1px 6px rgba(234, 179, 8, 0.18);
   }
   .hour-range {
     font-size: 10px;
@@ -636,7 +604,7 @@
     font-size: 13px;
     font-weight: 700;
     line-height: 1.25;
-    margin: 2px 0 4px;
+    margin: 2px 0 3px;
     white-space: nowrap;
   }
   .hour-badge {
@@ -658,60 +626,53 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .section-title {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     margin: 0;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
   }
   .section-title::before {
     content: "";
     display: inline-block;
     width: 4px;
-    height: 16px;
+    height: 15px;
     border-radius: 99px;
     background: var(--accent);
   }
-  .head-tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
   .charts-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
   @media (min-width: 900px) {
-    .charts-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .charts-grid { grid-template-columns: repeat(5, 1fr); gap: 10px; }
   }
   .charts-grid.compact {
     grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    gap: 5px;
   }
   .chart-box {
-    background: #FAF8F4;
+    background: #faf8f4;
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    padding: 10px;
+    padding: 9px;
   }
-  .charts-grid.compact .chart-box { padding: 6px 5px; border-radius: 10px; }
+  .charts-grid.compact .chart-box { padding: 5px 4px; border-radius: 9px; }
   .chart-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 4px;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
-  .charts-grid.compact .chart-head { justify-content: center; margin-bottom: 5px; }
-  .chart-title { font-size: 15px; font-weight: 700; }
+  .charts-grid.compact .chart-head { justify-content: center; margin-bottom: 4px; }
+  .chart-title { font-size: 14px; font-weight: 700; }
   .charts-grid.compact .chart-title { font-size: 12px; }
   .charts-grid.compact .chart-sub { display: none; }
 
@@ -725,11 +686,11 @@
   .palace {
     position: relative;
     aspect-ratio: 1;
-    border-radius: 9px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 800;
     cursor: pointer;
     border: 1.5px solid var(--el-bd, transparent);
@@ -737,38 +698,38 @@
     user-select: none;
   }
   .palace:hover { filter: brightness(0.97); }
-  .palace.center-cell { border-style: dashed; border-color: rgba(0, 0, 0, 0.16); }
+  .palace.center-cell { border-style: dashed; }
   .palace.hl {
     border: 2px solid var(--accent);
-    box-shadow: 0 0 0 2px rgba(180, 59, 42, 0.18);
+    box-shadow: 0 0 0 2px rgba(180, 71, 43, 0.2);
     z-index: 2;
   }
   .pal-dir {
     position: absolute;
-    top: 3px;
+    top: 2px;
     left: 4px;
     font-size: 9px;
     font-weight: 500;
-    opacity: 0.65;
+    opacity: 0.7;
     line-height: 1;
   }
   .pal-el {
     position: absolute;
-    bottom: 3px;
+    bottom: 2px;
     right: 4px;
     font-size: 9px;
     font-weight: 500;
-    opacity: 0.65;
+    opacity: 0.7;
     line-height: 1;
   }
   .pal-flag {
     position: absolute;
-    top: 2px;
-    right: 4px;
-    font-size: 10px;
+    top: 1px;
+    right: 3px;
+    font-size: 9px;
     line-height: 1;
   }
-  .charts-grid.compact .palace { font-size: 16px; border-radius: 5px; }
+  .charts-grid.compact .palace { font-size: 15px; border-radius: 5px; border-width: 1px; }
   .charts-grid.compact .pal-dir,
   .charts-grid.compact .pal-el,
   .charts-grid.compact .pal-flag { display: none; }
@@ -776,9 +737,9 @@
   /* 跨盤方位詳解條 */
   .inspector {
     display: none;
-    margin-top: 12px;
-    padding: 12px 14px;
-    background: #FAF8F4;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #faf8f4;
     border: 1px solid var(--line);
     border-left: 4px solid var(--accent);
     border-radius: var(--radius-md);
@@ -791,19 +752,13 @@
     gap: 8px;
     margin-bottom: 6px;
   }
-  .insp-title {
-    font-size: 14px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .insp-stars { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .insp-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .insp-stars { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
   .insp-chip {
     font-size: 12px;
-    padding: 2px 8px;
-    border-radius: 7px;
-    background: #FFFFFF;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #ffffff;
     border: 1px solid var(--line);
   }
   .insp-combos { font-size: 12px; color: var(--mute); }
@@ -812,14 +767,14 @@
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 12px;
+    gap: 5px;
+    margin-top: 10px;
     padding-top: 10px;
     border-top: 1px solid var(--line);
     font-size: 11px;
   }
   .legend span {
-    padding: 3px 9px;
+    padding: 2px 8px;
     border-radius: 999px;
     font-weight: 600;
     border: 1px solid var(--el-bd, transparent);
@@ -829,30 +784,30 @@
   .two-col {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
   }
   @media (min-width: 840px) {
-    .two-col { grid-template-columns: 1fr 1.15fr; gap: 16px; }
+    .two-col { grid-template-columns: 1fr 1.15fr; gap: 15px; }
   }
   .score-help-btn {
     padding: 3px 8px;
     font-size: 11px;
     border-radius: 999px;
     color: var(--mute);
-    background: #EFECE5;
+    background: #efece5;
     border: none;
   }
-  .score-help-btn:hover { color: var(--ink); background: #E5E0D6; }
+  .score-help-btn:hover { color: var(--ink); background: #e5e0d6; }
   .score-help-box {
     display: none;
-    margin-bottom: 12px;
-    padding: 10px 12px;
-    background: #FAF8F4;
+    margin-bottom: 10px;
+    padding: 9px 11px;
+    background: #faf8f4;
     border: 1px solid var(--line);
     border-radius: 10px;
     font-size: 12px;
     color: var(--mute);
-    line-height: 1.65;
+    line-height: 1.6;
   }
   .score-help-box.open { display: block; }
   .score-help-box strong { color: var(--ink); }
@@ -865,7 +820,7 @@
   .comp-pal {
     position: relative;
     border-radius: 10px;
-    padding: 16px 4px 8px;
+    padding: 15px 4px 7px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -877,44 +832,39 @@
   }
   .comp-pal.hl {
     border: 2px solid var(--accent);
-    box-shadow: 0 0 0 2px rgba(180, 59, 42, 0.18);
+    box-shadow: 0 0 0 2px rgba(180, 71, 43, 0.18);
   }
-  .comp-nums {
-    display: flex;
-    gap: 4px;
-    font-size: 15px;
-    font-weight: 800;
-  }
+  .comp-nums { display: flex; gap: 4px; font-size: 15px; font-weight: 800; }
   .comp-score {
     font-size: 11px;
     font-weight: 700;
     padding: 1px 7px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.85);
     color: var(--ink);
   }
-  .comp-note { margin-top: 10px; font-size: 12px; color: var(--mute); }
+  .comp-note { margin-top: 8px; font-size: 12px; color: var(--mute); }
 
   .filter-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 10px;
+    gap: 5px;
+    margin-bottom: 9px;
   }
   .filter-tab {
     padding: 4px 10px;
     font-size: 12px;
     border-radius: 999px;
-    background: #EFECE5;
+    background: #efece5;
     border: 1px solid transparent;
     color: var(--mute);
   }
-  .filter-tab.active { background: var(--ink); color: #FFFFFF; }
+  .filter-tab.active { background: var(--ink); color: #ffffff; }
   .alerts-list {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    max-height: 420px;
+    gap: 6px;
+    max-height: 400px;
     overflow-y: auto;
     padding-right: 2px;
   }
@@ -922,102 +872,41 @@
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    padding: 8px 10px;
-    border-radius: 10px;
+    padding: 7px 10px;
+    border-radius: 9px;
     font-size: 13px;
     line-height: 1.5;
     border-left: 4px solid;
   }
-  .alert-row.hi   { background: #FEF2F2; border-color: #DC2626; }
-  .alert-row.mid  { background: #FFFBEB; border-color: #D97706; }
-  .alert-row.ok   { background: #F0FDF4; border-color: #16A34A; }
-  .alert-row.info { background: #EFF6FF; border-color: #2563EB; }
+  .alert-row.hi   { background: #fef2f2; border-color: #dc2626; }
+  .alert-row.mid  { background: #fffbeb; border-color: #d97706; }
+  .alert-row.ok   { background: #f0fdf4; border-color: #16a34a; }
+  .alert-row.info { background: #eff6ff; border-color: #2563eb; }
   .alert-badge {
     flex: 0 0 auto;
     font-size: 11px;
     font-weight: 700;
     padding: 1px 6px;
     border-radius: 5px;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.9);
     color: var(--ink);
     margin-top: 1px;
   }
 
-  /* 7. 底部風水與擇日工具箱 */
-  .toolbox-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  @media (min-width: 720px) {
-    .toolbox-grid { grid-template-columns: 1fr 1fr; }
-  }
-  .tool-card {
-    background: #FAF8F4;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-    transition: border-color 0.15s, transform 0.15s;
-  }
-  .tool-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-1px);
-  }
-  .tool-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .tool-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    flex-shrink: 0;
-  }
-  .tool-title { font-size: 15px; font-weight: 700; margin: 0; }
-  .tool-desc { font-size: 12px; color: var(--mute); margin: 4px 0 0; line-height: 1.55; }
-  .tool-link-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
-    padding: 9px 12px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 700;
-    background: var(--ink);
-    color: #FFFFFF;
-    transition: background 0.15s;
-  }
-  .tool-link-btn:hover { background: #374151; }
-  .tool-link-btn.accent-btn { background: var(--accent); }
-  .tool-link-btn.accent-btn:hover { background: #962E20; }
-
   .footer {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--mute);
-    line-height: 1.65;
-    padding: 2px 4px 12px;
+    line-height: 1.6;
+    padding: 2px 4px;
   }
 
-  /* 8. 當日通勝與日盤小卡（Modal / Mobile Bottom Sheet） */
+  /* 7. 當日通勝與日盤小卡 Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 60;
     background: rgba(28, 25, 23, 0.56);
     backdrop-filter: blur(3px);
+    z-index: 100;
     display: none;
     align-items: flex-end;
     justify-content: center;
@@ -1028,122 +917,89 @@
     .modal-backdrop { align-items: center; padding: 16px; }
   }
   .modal-sheet {
-    width: 100%;
-    max-width: 620px;
-    max-height: 92vh;
     background: var(--bg);
-    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    border-radius: 18px 18px 0 0;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
-    animation: sheetUp 0.22s ease-out;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    animation: sheetUp 0.2s ease-out;
   }
   @media (min-width: 640px) {
     .modal-sheet { border-radius: 18px; }
   }
   @keyframes sheetUp {
-    from { opacity: 0; transform: translateY(20px); }
+    from { opacity: 0; transform: translateY(18px); }
     to   { opacity: 1; transform: translateY(0); }
   }
   .modal-head {
-    background: linear-gradient(135deg, #8F2519, #B43B2A);
-    color: #FFFFFF;
-    padding: 14px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+    padding: 13px 16px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 10px;
     flex-shrink: 0;
   }
-  .modal-date {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    margin: 0;
-  }
-  .modal-sub {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.9);
-    margin-top: 3px;
-  }
+  .modal-date { font-size: 17px; font-weight: 700; margin: 0; }
+  .modal-sub { font-size: 12px; color: var(--mute); margin-top: 2px; }
   .modal-gz-pill {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    margin-top: 6px;
-    padding: 2px 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.95);
-    font-size: 12px;
+    margin-top: 5px;
+    font-size: 13px;
     font-weight: 700;
   }
   .modal-close {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: #f2efe8;
     border: none;
-    background: rgba(255, 255, 255, 0.18);
-    color: #FFFFFF;
-    font-size: 16px;
+    font-size: 15px;
+    color: var(--ink);
     flex-shrink: 0;
   }
-  .modal-close:hover { background: rgba(255, 255, 255, 0.3); }
-
   .modal-body {
-    padding: 14px;
+    padding: 12px 14px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     flex: 1;
   }
-  .m-card {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: 13px;
-    padding: 12px 14px;
-  }
-  .m-card-title {
-    font-size: 13px;
-    font-weight: 700;
-    margin: 0 0 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    border-left: 3px solid var(--accent);
-    padding-left: 8px;
-  }
-
-  /* 小卡四格核心摘要 */
   .m-core-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
   .m-core-item {
-    background: #FFFFFF;
+    background: #ffffff;
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 11px;
+    border-radius: 11px;
+    padding: 9px 10px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 4px;
+    gap: 3px;
   }
   .m-core-item.wide {
-    grid-column: span 2;
+    grid-column: 1 / -1;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
   .m-core-lbl { font-size: 11px; color: var(--mute); font-weight: 600; }
-  .m-core-val { font-size: 16px; font-weight: 700; line-height: 1.25; }
-  .m-core-meta { font-size: 11px; color: var(--mute); }
+  .m-core-val { font-size: 15px; font-weight: 700; }
+  .m-core-meta { font-size: 11px; color: var(--mute); line-height: 1.4; }
 
-  /* 迷你 3x3 日盤九宮格 */
   .mini-lo {
     display: grid;
     grid-template-columns: repeat(3, 28px);
@@ -1161,36 +1017,50 @@
     font-weight: 800;
     border: 1px solid var(--el-bd, transparent);
   }
-  .mini-cell.c { border-style: dashed; border-color: rgba(0, 0, 0, 0.25); }
+  .mini-cell.c { border-style: dashed; }
 
-  /* 禁忌檢核條 */
   .taboo-ok {
-    background: #F0FDF4;
-    border: 1px solid #BBF7D0;
-    color: #15803D;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
     border-radius: 10px;
-    padding: 8px 12px;
+    padding: 7px 10px;
     font-size: 12px;
     font-weight: 600;
   }
   .taboo-warn {
-    background: #FEF2F2;
-    border: 1px solid #FECACA;
-    color: #991B1B;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
     border-radius: 10px;
-    padding: 9px 12px;
+    padding: 8px 10px;
     font-size: 12px;
-    font-weight: 600;
-    line-height: 1.55;
+    font-weight: 700;
+    line-height: 1.5;
   }
   .month-warn {
-    background: #FFFBEB;
-    border: 1px solid #FDE68A;
-    color: #92400E;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
     border-radius: 10px;
-    padding: 8px 12px;
+    padding: 8px 10px;
     font-size: 12px;
-    line-height: 1.55;
+    line-height: 1.5;
+  }
+  .m-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 10px 12px;
+  }
+  .m-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
   }
   .purpose-grid {
     display: flex;
@@ -1200,60 +1070,70 @@
   }
   .p-tag {
     font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 6px;
+    padding: 3px 8px;
+    border-radius: 7px;
     font-weight: 600;
   }
-  .p-tag.ok { background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
-  .p-tag.warn { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
-  .p-tag.no { background: #F3F4F6; color: #9CA3AF; border: 1px solid #E5E7EB; }
-
-  .m-cta-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
-    padding: 11px 14px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #B43B2A, #962E20);
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: center;
-    box-shadow: 0 3px 10px rgba(180, 59, 42, 0.22);
-  }
-  .m-cta-btn:hover { filter: brightness(1.06); }
+  .p-tag.ok   { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .p-tag.warn { background: #fef9c3; color: #854d0e; border: 1px solid #facc15; }
+  .p-tag.no   { background: #f3f4f6; color: #9ca3af; }
 
   .modal-foot {
-    background: #FFFFFF;
+    background: #ffffff;
     border-top: 1px solid var(--line);
     padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .modal-foot-nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    flex-shrink: 0;
   }
+  .m-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+  .m-cta-btn:hover { background: #963720; }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- 1. 頂部導覽列（整合外部工具入口） -->
+  <!-- 1. 極簡單行頂部列（主畫面唯一外部工具入口） -->
   <header class="top-bar">
     <div class="brand">
       <div class="brand-seal">星</div>
-      <div>
-        <h1>玄空飛星萬年曆</h1>
-        <div class="brand-sub">節氣精算 · 五行配色 · 流年流月流日流時</div>
-      </div>
+      <h1>玄空飛星萬年曆</h1>
     </div>
-    <nav class="nav-pills" aria-label="工具切換">
-      <span class="nav-pill current">✦ 飛星萬年曆</span>
-      <a class="nav-pill" href="https://seeingthesoul.github.io/goodday/" target="_blank" rel="noopener noreferrer">📅 擇日小幫手 ↗</a>
-      <a class="nav-pill" href="https://seeingthesoul.github.io/fengshui/" target="_blank" rel="noopener noreferrer">🧭 風水座向 ↗</a>
-    </nav>
+    <div class="top-actions">
+      <div class="tools-wrap" id="toolsWrap">
+        <button class="top-btn" id="btnTools" type="button" aria-expanded="false" aria-haspopup="true">工具 ▾</button>
+        <div class="tools-popover" id="toolsPopover" role="menu">
+          <a href="https://seeingthesoul.github.io/goodday/" target="_blank" rel="noopener" role="menuitem">
+            <span>📅 擇日小幫手</span>
+            <span class="ext-arrow">↗</span>
+          </a>
+          <a href="https://seeingthesoul.github.io/fengshui/" target="_blank" rel="noopener" role="menuitem">
+            <span>🧭 八宅與玄空座向</span>
+            <span class="ext-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+      <button class="top-btn" id="btnSettings" type="button" aria-expanded="false">設定 ⚙</button>
+    </div>
   </header>
 
   <!-- 設定抽屜（預設收合） -->
@@ -1273,22 +1153,18 @@
         <div class="setting-group">
           <span class="setting-label">換日規則</span>
           <div class="segmented" id="lateSegSettings">
-            <button class="active" data-late="0" type="button">00:00 換日（預設）</button>
+            <button class="active" data-late="0" type="button">00:00 換日</button>
             <button data-late="1" type="button">23:00 換日</button>
           </div>
         </div>
-        <label class="chk-label">
-          <input type="checkbox" id="chkAutoPopup" checked>
-          <span>點擊月曆日期時自動彈出當日小卡</span>
-        </label>
       </div>
       <div class="setting-note">
-        <strong>換日規則說明：</strong>預設 <strong>00:00 換日</strong>（晚子時 23:00–23:59 日柱與流日盤維持當日，時柱與時盤順接亥時之後即次日子時）。切換為 <strong>23:00 換日</strong> 後，23:00 起日柱、日盤與時柱皆計入次日。
+        預設 <strong>00:00 換日</strong>：晚子時（23:00–23:59）日柱與日盤維持當日，時柱與時盤順接亥時之後（次日子時）。切換為 <strong>23:00 換日</strong> 後，23:00 起日柱、日盤與時柱皆計入次日。
       </div>
     </div>
   </div>
 
-  <!-- 2. 精簡置頂月曆 -->
+  <!-- 2. 瘦身置頂月曆 -->
   <section class="card">
     <div class="cal-toolbar">
       <div class="cal-nav-left">
@@ -1299,11 +1175,6 @@
         <button class="primary" id="btnNow" type="button">今天</button>
       </div>
       <div class="cal-nav-right">
-        <div class="segmented" id="lateSegMain" title="切換 00:00 或 23:00 換日">
-          <button class="active" data-late="0" type="button">00:00 換日</button>
-          <button data-late="1" type="button">23:00 換日</button>
-        </div>
-        <button id="btnSettings" type="button">設定 ▾</button>
         <button class="ghost" id="btnToggleCal" type="button">收合 ▴</button>
       </div>
     </div>
@@ -1315,20 +1186,19 @@
       <div class="cal-grid" id="calGrid"></div>
     </div>
 
-    <!-- 選中日期摘要條 -->
+    <!-- 選中日期與時間摘要條 -->
     <div class="date-summary">
-      <div class="date-info-btn" id="dateSummaryTrigger" role="button" tabindex="0" title="點擊開啟當日通勝與日盤小卡">
+      <div class="date-info-col">
         <div class="date-title-row">
           <h2 class="date-title" id="dateTitle"></h2>
           <span class="pill accent" id="tagPeriod"></span>
           <span class="pill amber" id="tagTerm"></span>
+          <span class="lunar-line" id="lunarLine"></span>
         </div>
-        <div class="lunar-line" id="lunarLine"></div>
-        <div class="summary-tags" id="summaryTags"></div>
+        <button class="summary-pill-btn" id="summaryPillBtn" type="button" title="點擊開啟當日通勝與日盤小卡"></button>
       </div>
 
       <div class="time-controls">
-        <button class="open-card-btn" id="btnOpenDayCard" type="button">當日小卡 ›</button>
         <select id="selHour" aria-label="選擇小時"></select>
         <select id="selMin" aria-label="選擇分鐘"></select>
         <button id="btnPrevDay" type="button">‹ 日</button>
@@ -1339,28 +1209,22 @@
     </div>
   </section>
 
-  <!-- 晚子時（23:00–23:59）提示膠囊 -->
+  <!-- 晚子時（23:00–23:59）狀態提示膠囊 -->
   <div class="late-zi-banner" id="lateZiBanner"></div>
 
   <!-- 3. 四柱干支卡片 -->
   <section class="pillars-grid" id="pillarsGrid"></section>
 
-  <!-- 4. 緊湊 13 格時辰列 -->
+  <!-- 4. 超緊湊 13 格時辰選擇列 -->
   <section class="hours-wrap" id="hoursWrap"></section>
 
   <!-- 5. 玄空飛星九宮盤 -->
   <section class="card" id="chartsSection">
     <div class="section-head">
       <h2 class="section-title">玄空飛星盤</h2>
-      <div class="head-tools">
-        <label class="chk-label">
-          <input type="checkbox" id="chkShowPeriod">
-          <span>顯示九運盤</span>
-        </label>
-        <div class="segmented" id="layoutToggle">
-          <button class="active" data-mode="standard" type="button">標準卡片</button>
-          <button data-mode="compact" type="button">精簡並排</button>
-        </div>
+      <div class="segmented" id="layoutToggle">
+        <button class="active" data-mode="standard" type="button">標準卡片</button>
+        <button data-mode="compact" type="button">精簡並排</button>
       </div>
     </div>
 
@@ -1390,8 +1254,8 @@
       </div>
       <div class="score-help-box" id="scoreHelpBox">
         <div><strong>1. 單星基礎分（九運標準）：</strong>九紫 <strong>+3</strong>、一白 <strong>+2</strong>、四綠／六白／八白 <strong>+1</strong>、三碧／七赤 <strong>-2</strong>、二黑 <strong>-3</strong>、五黃 <strong>-4</strong>。</div>
-        <div><strong>2. 盤層權重：</strong>九運底盤 <strong>×3</strong>、流年 <strong>×3</strong>、流月 <strong>×2</strong>、流日 <strong>×1</strong>、流時 <strong>×1</strong>。</div>
-        <div><strong>3. 加權總分與底色：</strong>各層 <code>單星分 × 權重</code> 加總；<strong>≥ +8</strong> 深綠大吉、<strong>+2 ~ +7</strong> 淺綠偏吉、<strong>-1 ~ +1</strong> 淺灰平平、<strong>-7 ~ -2</strong> 淺紅偏凶、<strong>≤ -8</strong> 深紅大凶。</div>
+        <div><strong>2. 盤層權重：</strong>九運 <strong>×3</strong>、流年 <strong>×3</strong>、流月 <strong>×2</strong>、流日 <strong>×1</strong>、流時 <strong>×1</strong>。</div>
+        <div><strong>3. 底色判定：</strong>各層 <code>單星分 × 權重</code> 加總；綠＝偏吉、灰＝平平、紅＝偏凶。</div>
       </div>
       <div class="comp-grid" id="compGrid"></div>
       <div class="comp-note">每格由左至右：運・年・月・日・時；點擊任意宮位可與上方飛星盤跨盤聯動對照。</div>
@@ -1403,50 +1267,20 @@
       </div>
       <div class="filter-tabs" id="filterTabs">
         <button class="filter-tab active" data-filter="all" type="button">全部</button>
-        <button class="filter-tab" data-filter="alert" type="button">警示</button>
-        <button class="filter-tab" data-filter="good" type="button">吉方</button>
-        <button class="filter-tab" data-filter="term" type="button">節氣與時辰</button>
+        <button class="filter-tab" data-filter="alert" type="button">重要警示</button>
+        <button class="filter-tab" data-filter="good" type="button">吉方吉時</button>
+        <button class="filter-tab" data-filter="term" type="button">節氣運勢</button>
       </div>
       <div class="alerts-list" id="alertsList"></div>
     </section>
   </div>
 
-  <!-- 7. 底部風水與擇日工具箱 -->
-  <section class="card">
-    <div class="section-head" style="margin-bottom:10px;">
-      <h2 class="section-title">風水與擇日工具箱</h2>
-    </div>
-    <div class="toolbox-grid">
-      <div class="tool-card">
-        <div class="tool-head">
-          <div class="tool-icon">📅</div>
-          <div>
-            <h3 class="tool-title">擇日小幫手（2026–2040）</h3>
-            <p class="tool-desc">支援多年吉日條件篩選、個人日主相沖日／月自動排除，以及開業、入伙、結婚、訂婚、睇醫生、立契約等常用事項一鍵速選。</p>
-          </div>
-        </div>
-        <a class="tool-link-btn accent-btn" href="https://seeingthesoul.github.io/goodday/" target="_blank" rel="noopener noreferrer">前往「擇日小幫手」↗</a>
-      </div>
-
-      <div class="tool-card">
-        <div class="tool-head">
-          <div class="tool-icon">🧭</div>
-          <div>
-            <h3 class="tool-title">八宅與玄空座向分析器</h3>
-            <p class="tool-desc">支援實測座向與門口角度、互動電子羅盤、宅主命卦配對、流年飛星、單位平面圖疊加九宮格與 1200×1680 高解析飛星海報匯出。</p>
-          </div>
-        </div>
-        <a class="tool-link-btn" href="https://seeingthesoul.github.io/fengshui/" target="_blank" rel="noopener noreferrer">前往「八宅與玄空座向分析器」↗</a>
-      </div>
-    </div>
-  </section>
-
   <footer class="footer">
-    說明：流年與流月飛星以太陽黃經二分法精算之立春及十二節氣交接時刻為界；流日採冬至後陽遁順飛、夏至後陰遁逆飛，以最近冬／夏至之甲子日為符頭起算；流時依日支三元起局。預設 00:00 換日（晚子時日柱維持當日、時柱順接次日子時），亦可隨時切換 23:00 換日。通勝評語與風水評分僅供參考。
+    說明：流年與流月飛星以太陽黃經二分法精算之立春及十二節氣交接時刻為界；流日採冬至後陽遁順飛、夏至後陰遁逆飛，以最近冬／夏至之甲子日為符頭起算；流時依日支三元起局。通勝評語與風水評分僅供參考。
   </footer>
 </div>
 
-<!-- 8. 當日通勝與日盤小卡（Modal / Mobile Bottom Sheet） -->
+<!-- 7. 當日通勝與日盤小卡 Modal -->
 <div class="modal-backdrop" id="dayCardModal" role="dialog" aria-modal="true" aria-labelledby="modalDateTitle">
   <div class="modal-sheet">
     <div class="modal-head">
@@ -1461,9 +1295,14 @@
     <div class="modal-body" id="modalBody"></div>
 
     <div class="modal-foot">
-      <button id="btnModalPrev" type="button">◀ 前一日</button>
-      <button class="primary" id="btnModalCharts" type="button">查看飛星盤</button>
-      <button id="btnModalNext" type="button">後一日 ▶</button>
+      <div class="modal-foot-nav">
+        <button id="btnModalPrev" type="button">◀ 前一日</button>
+        <button id="btnModalClose2" type="button">關閉</button>
+        <button id="btnModalNext" type="button">後一日 ▶</button>
+      </div>
+      <a class="m-cta-btn" href="https://seeingthesoul.github.io/goodday/" target="_blank" rel="noopener">
+        前往擇日小幫手詳細擇日 ↗
+      </a>
     </div>
   </div>
 </div>
@@ -1487,7 +1326,6 @@
     4:"四綠文曲", 5:"五黃廉貞", 6:"六白武曲",
     7:"七赤破軍", 8:"八白左輔", 9:"九紫右弼"
   };
-  const STAR_SHORT = { 1:"1白", 2:"2黑", 3:"3碧", 4:"4綠", 5:"5黃", 6:"6白", 7:"7赤", 8:"8白", 9:"9紫" };
   const STAR_EL = { 1:"水", 2:"土", 3:"木", 4:"木", 5:"土", 6:"金", 7:"金", 8:"土", 9:"火" };
 
   const GZ_CLS = {
@@ -1522,7 +1360,7 @@
     return o;
   }
 
-  // ==================== 2. 農曆引擎（2025–2040 精確新月表 + Intl 備援） ====================
+  // ==================== 2. 農曆引擎（2025–2040 精確新月表 + Intl 安全備援） ====================
   const NEWMOON_TABLE = [
     [2025,11,false,"2025-12-20"], [2025,12,false,"2026-01-19"],
     [2026,1,false,"2026-02-17"], [2026,2,false,"2026-03-19"], [2026,3,false,"2026-04-17"], [2026,4,false,"2026-05-17"], [2026,5,false,"2026-06-15"], [2026,6,false,"2026-07-14"], [2026,7,false,"2026-08-13"], [2026,8,false,"2026-09-11"], [2026,9,false,"2026-10-10"], [2026,10,false,"2026-11-09"], [2026,11,false,"2026-12-09"], [2026,12,false,"2027-01-08"],
@@ -1749,7 +1587,7 @@
 
     const yi = mod(Y - 4, 60), ys = yi % 10, yb = yi % 12;
     const yc = mod(-(Y - 1864), 9) + 1;
-    const grp = [8, 5, 2][yb % 3 === 0 ? 0 : yb % 3 === 1 ? 1 : 2];
+    const grp = [8, 5, 2][yb % 3];
     const mc = wrap(grp - k);
     const ms_ = (([2, 4, 6, 8, 0][ys % 5]) + k) % 10;
     const mb = (2 + k) % 12;
@@ -2193,8 +2031,8 @@
       const name = slot.tag ? `${slot.tag}(${info.hg})` : `${info.hg}時`;
       if ([1,4,6,8,9].includes(info.hc)) goodSlots.push(name); else badSlots.push(name);
     });
-    add("ok", ["good","term"], "吉星時辰", `當日吉星入中（中宮 1/4/6/8/9）：${goodSlots.join("、") || "無"}。`);
-    add("mid", ["alert","term"], "慎用時辰", `當日中宮為 2/3/5/7 的時段，宜避免重要決定：${badSlots.join("、") || "無"}。`);
+    add("ok", ["good"], "吉星時辰", `當日吉星入中（中宮 1/4/6/8/9）：${goodSlots.join("、") || "無"}。`);
+    add("mid", ["alert"], "慎用時辰", `當日中宮為 2/3/5/7 的時段，宜避免重要決定：${badSlots.join("、") || "無"}。`);
     if (ch.d.C === 5 || ch.h.C === 5) add("hi", ["alert"], "五黃入中", `${ch.d.C === 5 ? "日" : "時"}盤五黃入中宮，此刻氣場混雜，宜守不宜攻。`);
     if (r.per === 9) add("info", ["term"], "九運大勢", `現屬九運（2024–2043）：九紫當旺、一白生氣、八白退氣；疊加盤已將九運底盤計入。`);
     return A;
@@ -2202,16 +2040,15 @@
 
   // ==================== 6. 狀態管理與渲染 ====================
   const state = {
-    y: 2026, m: 12, d: 25, h: 12, mi: 0,
+    y: 2026, m: 12, d: 26, h: 12, mi: 0,
     tz: 8,
-    late: false,
-    autoPopup: true,
+    late: false, // 預設 00:00 換日
     layoutMode: "standard",
-    showPeriod: false,
     alertFilter: "all",
     selectedDir: null,
     calCollapsed: false,
     settingsOpen: false,
+    toolsOpen: false,
     modalOpen: false,
     lastResult: null,
     lastAlmanac: null,
@@ -2220,7 +2057,7 @@
 
   function initDropdowns() {
     let hy = "";
-    for (let y = 1900; y <= 2100; y++) hy += `<option value="${y}">${y}年</option>`;
+    for (let y = 2020; y <= 2040; y++) hy += `<option value="${y}">${y}年</option>`;
     document.getElementById("selYear").innerHTML = hy;
     let hm = "";
     for (let m = 1; m <= 12; m++) hm += `<option value="${m}">${m}月</option>`;
@@ -2235,7 +2072,10 @@
 
   function setNow() {
     const loc = new Date(Date.now() + state.tz * 3600e3);
-    state.y = loc.getUTCFullYear();
+    let y = loc.getUTCFullYear();
+    if (y < 2020) y = 2020;
+    if (y > 2040) y = 2040;
+    state.y = y;
     state.m = loc.getUTCMonth() + 1;
     state.d = loc.getUTCDate();
     state.h = loc.getUTCHours();
@@ -2248,10 +2088,8 @@
     document.getElementById("selHour").value = state.h;
     document.getElementById("selMin").value = state.mi;
     document.getElementById("selTz").value = state.tz;
-    document.getElementById("chkShowPeriod").checked = state.showPeriod;
-    document.getElementById("chkAutoPopup").checked = state.autoPopup;
     const lateVal = state.late ? "1" : "0";
-    document.querySelectorAll("#lateSegMain button, #lateSegSettings button").forEach(btn => {
+    document.querySelectorAll("#lateSegSettings button").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.late === lateVal);
     });
   }
@@ -2265,13 +2103,14 @@
     const lunar = getLunarInfo(y, m, day).short;
 
     const cls = ["cal-cell", isMuted ? "muted" : "", isWeekend ? "weekend" : "", isSel ? "selected" : "", isToday ? "today" : ""].filter(Boolean).join(" ");
+    const line2 = termObj
+      ? `<span class="cal-term-pill">${termObj.name}</span>`
+      : `<span class="cal-sub-line">${lunar}</span>`;
+
     return `<div class="${cls}" data-y="${y}" data-m="${m}" data-d="${day}">
-      <div class="cal-row1">
-        <span class="cal-day-num">${day}</span>
-        ${termObj ? `<span class="cal-term-mini">${termObj.name}</span>` : ""}
-      </div>
-      <span class="cal-lunar">${lunar}</span>
-      <span class="cal-gz">${gz}</span>
+      <span class="cal-day-num">${day}</span>
+      ${line2}
+      <span class="cal-gz">${gzHtml(gz)}</span>
     </div>`;
   }
 
@@ -2360,16 +2199,16 @@
       ? ` · ★ ${alm.todayTerm.name}${alm.todayTerm.isJie ? "（" + alm.todayTerm.time + "交節）" : ""}`
       : (alm.nextTerm ? ` · 明日${alm.nextTerm.name}` : ` · ${r.latestTerm.name}後`);
     document.getElementById("modalLunarSub").textContent = `農曆 ${alm.lunar.month}${alm.lunar.dayName}${alm.lunar.special ? "（" + alm.lunar.special + "）" : ""}${termNote}`;
-    document.getElementById("modalGzPill").innerHTML = `${gzHtml(r.yg, "年")} ${gzHtml(r.mg, "月")} ${gzHtml(r.dg, "日")} <span style="color:#6B7280;font-weight:500;">(沖${alm.clashBranch}·屬${alm.clashZodiac})</span>`;
+    document.getElementById("modalGzPill").innerHTML = `${gzHtml(r.yg, "年")} ${gzHtml(r.mg, "月")} ${gzHtml(r.dg, "日")} <span style="color:#6b7280;font-weight:500;">(沖${alm.clashBranch}·屬${alm.clashZodiac})</span>`;
 
     const dChart = r.charts.d;
     const d5Dir = DN[DIRS.find(dir => dChart[dir] === 5)];
+    const d2Dir = DN[DIRS.find(dir => dChart[dir] === 2)];
     const miniGridHtml = DIRS.map(dir => {
       const n = dChart[dir];
       return `<div class="mini-cell el-${n} ${dir === "C" ? "c" : ""}" title="${DN[dir]}：${n}">${n}</div>`;
     }).join("");
 
-    // 禁忌檢核
     const majorList = [];
     if (alm.isSiJue) majorList.push(`四絕日（${alm.siJueReason}）`);
     if (alm.isSiLi) majorList.push(`四離日（${alm.siLiReason}）`);
@@ -2393,7 +2232,6 @@
       specialMonthHtml = `<div class="month-warn">⚠️ <strong>特殊月份提醒：</strong>此日適逢${parts.join("及")}，傳統習俗上喜慶與重要大事（開業、入伙、婚嫁、動土等）多有避忌，建議先與家人商議或另擇他月。</div>`;
     }
 
-    // 現代事項適配標籤
     const purposeHtml = PURPOSES.map(p => {
       const ok = p.officers.includes(alm.officer);
       if (ok && !alm.hasMajorTaboo) {
@@ -2405,13 +2243,12 @@
     }).join("");
 
     document.getElementById("modalBody").innerHTML = `
-      <!-- 四格核心摘要 -->
       <div class="m-core-grid">
         <div class="m-core-item wide">
           <div>
             <div class="m-core-lbl">流日中宮飛星（${r.di_.yang ? "陽遁順飛" : "陰遁逆飛"}）</div>
             <div class="m-core-val txt-${r.di_.c}" style="margin:2px 0;">${r.di_.c} · ${STAR[r.di_.c]}（${STAR_EL[r.di_.c]}）</div>
-            <div class="m-core-meta">流日五黃在<strong>${d5Dir}</strong> · 二黑在${DN[DIRS.find(dir => dChart[dir] === 2)]}</div>
+            <div class="m-core-meta">流日五黃在<strong>${d5Dir}</strong> · 二黑在${d2Dir}</div>
           </div>
           <div class="mini-lo" aria-label="迷你日盤九宮格">${miniGridHtml}</div>
         </div>
@@ -2431,38 +2268,30 @@
         <div class="m-core-item wide" style="padding:9px 11px;">
           <div>
             <div class="m-core-lbl">二十八宿</div>
-            <div class="m-core-val" style="font-size:15px;">${alm.starFull} <span class="pill ${alm.starMeta.lucky === "吉" ? "green" : "accent"}">${alm.starMeta.lucky}</span></div>
+            <div class="m-core-val" style="font-size:14px;">${alm.starFull} <span class="pill ${alm.starMeta.lucky === "吉" ? "green" : "accent"}">${alm.starMeta.lucky}</span></div>
             <div class="m-core-meta" style="margin-top:2px;">${alm.starMeta.desc}</div>
           </div>
         </div>
       </div>
 
-      <!-- 禁忌與特殊月份檢核 -->
       ${tabooHtml}
       ${specialMonthHtml}
 
-      <!-- 董公擇日評語 -->
       <div class="m-card">
         <div class="m-card-title">
           <span>📜 《董公擇日》評語（${alm.mbChar}月・${alm.officer}日）</span>
           <span class="pill ${dgBadgeCls(alm.dg.lv)}">${alm.dg.lv}</span>
         </div>
         <div style="font-size:13px;line-height:1.6;">${alm.dg.text}</div>
-        ${auxList.length ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:#7C4A1E;display:flex;flex-direction:column;gap:3px;">${auxList.map(x => `<div>${x}</div>`).join("")}</div>` : ""}
+        ${auxList.length ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:#854d0e;display:flex;flex-direction:column;gap:3px;">${auxList.map(x => `<div>${x}</div>`).join("")}</div>` : ""}
       </div>
 
-      <!-- 建除十二日詳解與事項適配 -->
       <div class="m-card">
         <div class="m-card-title"><span>🧭 建除十二日：${alm.officer}日（${alm.offInfo.tag}）</span></div>
         <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;">「${alm.offInfo.poem}」</div>
         <div style="font-size:12px;color:var(--mute);">${alm.offInfo.modern}</div>
         <div class="purpose-grid">${purposeHtml}</div>
       </div>
-
-      <!-- 前往完整擇日小幫手入口 -->
-      <a class="m-cta-btn" href="https://seeingthesoul.github.io/goodday/" target="_blank" rel="noopener noreferrer">
-        📅 需要多年篩選與個人日主相沖擇日？前往「擇日小幫手」↗
-      </a>
     `;
   }
 
@@ -2494,19 +2323,13 @@
     // 1. 月曆
     renderCalendar();
 
-    // 2. 選中日期摘要條
+    // 2. 選中日期與時間摘要條
     const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
     document.getElementById("dateTitle").textContent = `${y}年${m}月${d}日 ${WEEKDAYS[dow]}`;
     document.getElementById("tagPeriod").textContent = `第${r.per}運`;
     document.getElementById("tagTerm").textContent = alm.todayTerm ? `★ ${alm.todayTerm.name}` : `${r.latestTerm.name}後`;
-    document.getElementById("lunarLine").textContent = `農曆：${r.yg}年 ${alm.lunar.month}${alm.lunar.dayName}${alm.lunar.special ? "（" + alm.lunar.special + "）" : ""} · ${pad(h)}:${pad(mi)}`;
-
-    document.getElementById("summaryTags").innerHTML = `
-      <span class="pill ${dgBadgeCls(alm.dg.lv)}">董公：${alm.dg.lv}</span>
-      <span class="pill">${alm.officer}日</span>
-      <span class="pill blue">${alm.starShort}宿</span>
-      <span class="pill el-${r.di_.c}" style="border:1px solid var(--el-bd);">日盤：${STAR_SHORT[r.di_.c]}·${r.di_.yang ? "陽遁" : "陰遁"}</span>
-    `;
+    document.getElementById("lunarLine").textContent = `農曆${alm.lunar.month}${alm.lunar.dayName}${alm.lunar.special ? "(" + alm.lunar.special + ")" : ""}`;
+    document.getElementById("summaryPillBtn").textContent = `${alm.officer}日・${alm.starShort}宿・董公${alm.dg.lv}・日盤${r.di_.c}${r.di_.yang ? "陽" : "陰"} ▸ 小卡`;
 
     // 3. 晚子時提示膠囊
     const banner = document.getElementById("lateZiBanner");
@@ -2525,7 +2348,7 @@
       <div class="pillar-card"><span class="pillar-label">${lbl}</span><span class="pillar-val">${gzHtml(gz, unit)}</span></div>
     `).join("");
 
-    // 5. 13 格時辰列
+    // 5. 超緊湊 13 格時辰列
     document.getElementById("hoursWrap").innerHTML = HOUR_SLOTS.map(slot => {
       const info = getSlotInfo(r.baseJ, tz, late, slot);
       let isActive = false;
@@ -2539,9 +2362,11 @@
       </div>`;
     }).join("");
 
-    // 6. 飛星九宮盤
-    const ch = r.charts, cfgs = [];
-    if (state.showPeriod) cfgs.push(["p", `第${r.per}運盤`, `三元運 · 中宮${ch.p.C}`]);
+    // 6. 飛星九宮盤（標準卡片含九運盤；精簡並排為四柱並排）
+    const ch = r.charts;
+    const isCompact = state.layoutMode === "compact";
+    const cfgs = [];
+    if (!isCompact) cfgs.push(["p", `第${r.per}運盤`, `三元運 · 中宮${ch.p.C}`]);
     cfgs.push(
       ["y", gzHtml(r.yg, "年"), `流年 · 中宮${ch.y.C}`],
       ["m", gzHtml(r.mg, "月"), `流月 · 中宮${ch.m.C}`],
@@ -2549,7 +2374,7 @@
       ["h", gzHtml(r.hg, "時"), `流時 · 中宮${ch.h.C}`]
     );
     const gridEl = document.getElementById("chartsGrid");
-    gridEl.className = "charts-grid" + (state.layoutMode === "compact" ? " compact" : "");
+    gridEl.className = "charts-grid" + (isCompact ? " compact" : "");
     gridEl.innerHTML = cfgs.map(([k, title, sub]) => `
       <div class="chart-box">
         <div class="chart-head"><span class="chart-title">${title}</span><span class="pill chart-sub">${sub}</span></div>
@@ -2563,7 +2388,7 @@
     // 8. 疊加綜合盤
     document.getElementById("compGrid").innerHTML = DIRS.map(dir => {
       const sc = r.sc[dir];
-      const bg = sc >= 8 ? "#DCFCE7" : sc >= 2 ? "#F0FDF4" : sc <= -8 ? "#FEE2E2" : sc <= -2 ? "#FEF2F2" : "#F5F2EB";
+      const bg = sc >= 8 ? "#dcfce7" : sc >= 2 ? "#f0fdf4" : sc <= -8 ? "#fee2e2" : sc <= -2 ? "#fef2f2" : "#f5f2eb";
       const hl = state.selectedDir === dir ? "hl" : "";
       const nums = FULL.map(([k]) => `<span class="txt-${ch[k][dir]}">${ch[k][dir]}</span>`).join("");
       return `<div class="comp-pal ${hl}" style="background:${bg}" data-dir="${dir}">
@@ -2576,14 +2401,16 @@
     // 9. 自動分析
     renderAlerts();
 
-    // 若小卡正開啟則即時更新小卡內容
+    // 若小卡開啟則同步更新
     if (state.modalOpen) renderDayCardModal();
   }
 
   // ==================== 9. 事件綁定 ====================
   function shiftTime(deltaMs) {
     const dt = new Date(Date.UTC(state.y, state.m - 1, state.d, state.h, state.mi) + deltaMs);
-    state.y = dt.getUTCFullYear();
+    let ny = dt.getUTCFullYear();
+    if (ny < 2020 || ny > 2040) return;
+    state.y = ny;
     state.m = dt.getUTCMonth() + 1;
     state.d = dt.getUTCDate();
     state.h = dt.getUTCHours();
@@ -2593,8 +2420,10 @@
 
   function shiftMonths(delta) {
     const dt = new Date(Date.UTC(state.y, state.m - 1 + delta, 1));
-    const maxD = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 0)).getUTCDate();
-    state.y = dt.getUTCFullYear();
+    const ny = dt.getUTCFullYear();
+    if (ny < 2020 || ny > 2040) return;
+    const maxD = new Date(Date.UTC(ny, dt.getUTCMonth() + 1, 0)).getUTCDate();
+    state.y = ny;
     state.m = dt.getUTCMonth() + 1;
     state.d = Math.min(state.d, maxD);
     updateAll();
@@ -2603,10 +2432,26 @@
   function bindEvents() {
     document.getElementById("btnNow").onclick = () => { setNow(); updateAll(); };
 
+    // 頂部「工具 ▾」輕量懸浮選單
+    const btnTools = document.getElementById("btnTools");
+    const toolsPopover = document.getElementById("toolsPopover");
+    const setToolsOpen = open => {
+      state.toolsOpen = open;
+      toolsPopover.classList.toggle("open", open);
+      btnTools.classList.toggle("active", open);
+      btnTools.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    btnTools.onclick = e => { e.stopPropagation(); setToolsOpen(!state.toolsOpen); };
+    document.addEventListener("click", e => {
+      if (state.toolsOpen && !document.getElementById("toolsWrap").contains(e.target)) setToolsOpen(false);
+    });
+
+    // 設定抽屜
     document.getElementById("btnSettings").onclick = e => {
       state.settingsOpen = !state.settingsOpen;
       document.getElementById("settingsDrawer").classList.toggle("open", state.settingsOpen);
-      e.currentTarget.textContent = state.settingsOpen ? "設定 ▴" : "設定 ▾";
+      e.currentTarget.classList.toggle("active", state.settingsOpen);
+      e.currentTarget.setAttribute("aria-expanded", state.settingsOpen ? "true" : "false");
     };
 
     document.getElementById("btnToggleCal").onclick = e => {
@@ -2615,16 +2460,13 @@
       e.currentTarget.textContent = state.calCollapsed ? "展開 ▾" : "收合 ▴";
     };
 
-    const handleLateToggle = e => {
+    document.getElementById("lateSegSettings").onclick = e => {
       const btn = e.target.closest("button");
       if (!btn) return;
       state.late = btn.dataset.late === "1";
       updateAll();
     };
-    document.getElementById("lateSegMain").onclick = handleLateToggle;
-    document.getElementById("lateSegSettings").onclick = handleLateToggle;
 
-    document.getElementById("chkAutoPopup").onchange = e => { state.autoPopup = e.target.checked; };
     document.getElementById("prevMonth").onclick = () => shiftMonths(-1);
     document.getElementById("nextMonth").onclick = () => shiftMonths(1);
     document.getElementById("btnPrevDay").onclick = () => shiftTime(-86400e3);
@@ -2647,37 +2489,34 @@
     document.getElementById("selHour").onchange = e => { state.h = +e.target.value; updateAll(); };
     document.getElementById("selMin").onchange = e => { state.mi = +e.target.value; updateAll(); };
     document.getElementById("selTz").onchange = e => { state.tz = +e.target.value; updateAll(); };
-    document.getElementById("chkShowPeriod").onchange = e => { state.showPeriod = e.target.checked; updateAll(); };
 
-    // 點擊月曆格子：切換日期並依設定彈出當日通勝小卡
+    // 點擊月曆格子：未選日期則選取；再次點擊已選日期則開啟當日通勝小卡
     document.getElementById("calGrid").onclick = e => {
       const cell = e.target.closest(".cal-cell");
       if (!cell) return;
-      state.y = +cell.dataset.y;
-      state.m = +cell.dataset.m;
-      state.d = +cell.dataset.d;
+      const ny = +cell.dataset.y, nm = +cell.dataset.m, nd = +cell.dataset.d;
+      if (ny < 2020 || ny > 2040) return;
+      const isSameDate = (ny === state.y && nm === state.m && nd === state.d);
+      state.y = ny; state.m = nm; state.d = nd;
       updateAll();
-      if (state.autoPopup) openDayCardModal();
+      if (isSameDate) openDayCardModal();
     };
 
-    document.getElementById("dateSummaryTrigger").onclick = openDayCardModal;
-    document.getElementById("btnOpenDayCard").onclick = openDayCardModal;
+    document.getElementById("summaryPillBtn").onclick = openDayCardModal;
 
-    // 小卡 Modal 控制
+    // Modal 控制
     document.getElementById("btnCloseModal").onclick = closeDayCardModal;
+    document.getElementById("btnModalClose2").onclick = closeDayCardModal;
     document.getElementById("dayCardModal").onclick = e => {
       if (e.target.id === "dayCardModal") closeDayCardModal();
     };
     document.getElementById("btnModalPrev").onclick = () => shiftTime(-86400e3);
     document.getElementById("btnModalNext").onclick = () => shiftTime(86400e3);
-    document.getElementById("btnModalCharts").onclick = () => {
-      closeDayCardModal();
-      document.getElementById("chartsSection").scrollIntoView({ behavior: "smooth" });
-    };
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && state.modalOpen) closeDayCardModal();
     });
 
+    // 13 格時辰點擊
     document.getElementById("hoursWrap").onclick = e => {
       const card = e.target.closest(".hour-card");
       if (!card) return;
@@ -2686,6 +2525,7 @@
       updateAll();
     };
 
+    // 飛星盤排版切換
     document.getElementById("layoutToggle").onclick = e => {
       const btn = e.target.closest("button");
       if (!btn) return;
@@ -2694,6 +2534,7 @@
       updateAll();
     };
 
+    // 跨盤宮位點擊高亮
     const handlePalaceClick = e => {
       const el = e.target.closest("[data-dir]");
       if (!el) return;
@@ -2704,10 +2545,12 @@
     document.getElementById("chartsGrid").onclick = handlePalaceClick;
     document.getElementById("compGrid").onclick = handlePalaceClick;
 
+    // 評分標準展開
     document.getElementById("btnScoreHelp").onclick = () => {
       document.getElementById("scoreHelpBox").classList.toggle("open");
     };
 
+    // 分析分類篩選
     document.getElementById("filterTabs").onclick = e => {
       const btn = e.target.closest("button");
       if (!btn) return;
