@@ -3,33 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>玄空飛星萬年曆</title>
+<title>玄空飛星萬年曆 · 流年流月流日流時</title>
 <style>
   :root {
-    /* 基礎視覺：簡約現代新中式與 iOS 瓷白風格 */
-    --bg: #f8f7f4;
-    --card: #ffffff;
-    --ink: #1f2328;
-    --mute: #6b7280;
-    --light-mute: #9ca3af;
-    --unit: #8c857b;
-    --line: #ece9e2;
-    --accent: #c2410c;
-    --accent-soft: #fff7ed;
-    --gold: #d97706;
-    --gold-soft: #fffbeb;
-    --weekend: #d62f26;
-    --shadow: 0 2px 12px rgba(28, 25, 23, 0.04);
+    --bg: #F7F5F0;
+    --card: #FFFFFF;
+    --ink: #1F2328;
+    --mute: #6B7280;
+    --light-mute: #9CA3AF;
+    --unit: #8C857B;
+    --line: #E7E2D8;
+    --accent: #B43B2A;
+    --accent-soft: #FEF2F2;
+    --gold: #B8860B;
+    --gold-soft: #FFFBEB;
+    --weekend: #B43B2A;
+    --shadow: 0 2px 12px rgba(28, 25, 23, 0.045);
     --radius-lg: 16px;
     --radius-md: 12px;
     --radius-sm: 8px;
 
     /* 嚴格五行配色系統 */
-    --water-text: #1D5FD1; --water-bg: #EAF2FE; --water-bd: #C6DCFC; --water-solid: #2563EB;
-    --wood-text:  #18824E; --wood-bg:  #E6F6EC; --wood-bd:  #BCE5CC; --wood-solid:  #1E8E5A;
-    --fire-text:  #D63628; --fire-bg:  #FDECEB; --fire-bd:  #F9C8C3; --fire-solid:  #DC382A;
-    --metal-text: #C98E00; --metal-bg: #FFF7D6; --metal-bd: #F3DC86; --metal-solid: linear-gradient(135deg, #EAB308, #CA8A04);
-    --earth-text: #7D4E2D; --earth-bg: #F2E7DC; --earth-bd: #DBC4AE; --earth-solid: #8C5A37;
+    --water-text: #1D4ED8; --water-bg: #EFF6FF; --water-bd: #BFDBFE; --water-solid: #2563EB;
+    --wood-text:  #15803D; --wood-bg:  #F0FDF4; --wood-bd:  #BBF7D0; --wood-solid:  #16A34A;
+    --fire-text:  #DC2626; --fire-bg:  #FEF2F2; --fire-bd:  #FECACA; --fire-solid:  #DC2626;
+    --earth-text: #7C4A1E; --earth-bg: #F5ECE2; --earth-bd: #D9BEA0; --earth-solid: #8B5A2B;
+    --metal-text: #C68A00; --metal-bg: #FEFCE8; --metal-bd: #FDE047; --metal-solid: #D99B00;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -43,19 +42,21 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  a { color: inherit; text-decoration: none; }
+
   .app {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 12px 12px 44px;
+    padding: 12px 12px 48px;
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
   @media (min-width: 768px) {
-    .app { padding: 20px 20px 52px; gap: 16px; }
+    .app { padding: 20px 20px 56px; gap: 16px; }
   }
 
-  /* 卡片 */
+  /* 通用卡片 */
   .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -67,11 +68,11 @@
     .card { padding: 18px 20px; }
   }
 
-  /* 按鈕與表單控制 */
+  /* 按鈕與選單 */
   button, select {
     font: inherit;
     color: var(--ink);
-    background: #ffffff;
+    background: #FFFFFF;
     border: 1px solid var(--line);
     border-radius: 10px;
     transition: all 0.15s ease;
@@ -87,25 +88,25 @@
     font-weight: 500;
     white-space: nowrap;
   }
-  button:hover { background: #f5f4ef; border-color: #d6d3cb; }
+  button:hover { background: #F5F2EB; border-color: #D6CFC2; }
   button:active { transform: scale(0.97); }
   button.primary {
     background: var(--accent);
-    color: #ffffff;
+    color: #FFFFFF;
     border-color: var(--accent);
   }
-  button.primary:hover { background: #9a3412; border-color: #9a3412; }
+  button.primary:hover { background: #962E20; border-color: #962E20; }
   button.ghost {
     background: transparent;
     border-color: transparent;
     color: var(--mute);
   }
-  button.ghost:hover { background: #f3f2ed; color: var(--ink); }
+  button.ghost:hover { background: #F2EFE8; color: var(--ink); }
   button.icon-btn {
     width: 32px;
     height: 32px;
     padding: 0;
-    font-size: 15px;
+    font-size: 16px;
     border-radius: 9px;
   }
   select {
@@ -118,13 +119,13 @@
     background-repeat: no-repeat;
     background-position: right 8px center;
   }
-  select:hover { border-color: #d6d3cb; background-color: #faf9f6; }
+  select:hover { border-color: #D6CFC2; background-color: #FAF8F4; }
   select:focus { outline: none; border-color: var(--accent); }
 
   /* 分段切換器 */
   .segmented {
     display: inline-flex;
-    background: #f1efe9;
+    background: #EFECE5;
     padding: 2px;
     border-radius: 9px;
     gap: 2px;
@@ -139,13 +140,13 @@
     font-weight: 500;
   }
   .segmented button.active {
-    background: #ffffff;
+    background: #FFFFFF;
     color: var(--ink);
     font-weight: 600;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   }
 
-  /* 標籤 Pill */
+  /* 標籤 */
   .pill {
     display: inline-flex;
     align-items: center;
@@ -153,16 +154,21 @@
     border-radius: 999px;
     font-size: 11px;
     font-weight: 600;
-    background: #f3f2ed;
+    background: #F2EFE8;
     color: var(--mute);
     white-space: nowrap;
   }
   .pill.accent { background: var(--accent-soft); color: var(--accent); }
   .pill.green  { background: var(--wood-bg); color: var(--wood-text); }
   .pill.blue   { background: var(--water-bg); color: var(--water-text); }
-  .pill.amber  { background: var(--earth-bg); color: var(--earth-text); }
+  .pill.amber  { background: var(--gold-soft); color: var(--gold); border: 1px solid #FDE68A; }
+  .pill.dg-best  { background: #B43B2A; color: #FFFFFF; }
+  .pill.dg-good  { background: #15803D; color: #FFFFFF; }
+  .pill.dg-mid   { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+  .pill.dg-avoid { background: #E5E7EB; color: #374151; }
+  .pill.dg-bad   { background: #1F2937; color: #F9FAFB; }
 
-  /* 五行樣式類別 */
+  /* 五行配色類別 */
   .el-1 { background: var(--water-bg); color: var(--water-text); --el-bd: var(--water-bd); }
   .el-2 { background: var(--earth-bg); color: var(--earth-text); --el-bd: var(--earth-bd); }
   .el-3 { background: var(--wood-bg);  color: var(--wood-text);  --el-bd: var(--wood-bd); }
@@ -183,41 +189,86 @@
   .txt-8 { color: var(--earth-text); }
   .txt-9 { color: var(--fire-text); }
 
-  .solid-1 { background: var(--water-solid); color: #ffffff; }
-  .solid-2 { background: var(--earth-solid); color: #ffffff; }
-  .solid-3 { background: var(--wood-solid);  color: #ffffff; }
-  .solid-4 { background: var(--wood-solid);  color: #ffffff; }
-  .solid-5 { background: var(--earth-solid); color: #ffffff; }
-  .solid-6 { background: var(--metal-solid); color: #ffffff; text-shadow: 0 1px 2px rgba(120, 72, 0, 0.35); }
-  .solid-7 { background: var(--metal-solid); color: #ffffff; text-shadow: 0 1px 2px rgba(120, 72, 0, 0.35); }
-  .solid-8 { background: var(--earth-solid); color: #ffffff; }
-  .solid-9 { background: var(--fire-solid);  color: #ffffff; }
+  .solid-1 { background: var(--water-solid); color: #FFFFFF; }
+  .solid-2 { background: var(--earth-solid); color: #FFFFFF; }
+  .solid-3 { background: var(--wood-solid);  color: #FFFFFF; }
+  .solid-4 { background: var(--wood-solid);  color: #FFFFFF; }
+  .solid-5 { background: var(--earth-solid); color: #FFFFFF; }
+  .solid-6 { background: var(--metal-solid); color: #FFFFFF; }
+  .solid-7 { background: var(--metal-solid); color: #FFFFFF; }
+  .solid-8 { background: var(--earth-solid); color: #FFFFFF; }
+  .solid-9 { background: var(--fire-solid);  color: #FFFFFF; }
 
-  /* 1. 頂部標題列 */
+  /* 1. 頂部導覽列 */
   .top-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 2px 2px;
+    padding: 2px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-seal {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+    font-size: 19px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(180, 59, 42, 0.25);
+    flex-shrink: 0;
   }
   .brand h1 {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 700;
     margin: 0;
     letter-spacing: 0.5px;
-    color: var(--ink);
+    line-height: 1.2;
   }
   .brand-sub {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--mute);
-    margin-top: 1px;
+    margin-top: 2px;
   }
-  .top-actions {
+  .nav-pills {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+  }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink);
+    transition: all 0.15s ease;
+  }
+  .nav-pill:hover {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    color: #7C5806;
+  }
+  .nav-pill.current {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    cursor: default;
   }
 
   /* 設定抽屜 */
@@ -228,7 +279,7 @@
     transition: max-height 0.25s ease, opacity 0.2s ease;
   }
   .settings-drawer.open {
-    max-height: 360px;
+    max-height: 400px;
     opacity: 1;
   }
   .settings-inner {
@@ -258,17 +309,32 @@
     font-size: 12px;
     font-weight: 600;
   }
+  .chk-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--ink);
+    user-select: none;
+  }
+  .chk-label input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
   .setting-note {
     font-size: 12px;
     color: var(--mute);
-    background: #faf9f6;
+    background: #FAF8F4;
     border: 1px solid var(--line);
     border-radius: 8px;
     padding: 8px 10px;
     line-height: 1.55;
   }
 
-  /* 2. 月曆置頂卡片 */
+  /* 2. 精簡置頂月曆 */
   .cal-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -286,7 +352,7 @@
   .cal-body-wrap {
     overflow: hidden;
     transition: max-height 0.28s ease, opacity 0.22s ease;
-    max-height: 920px;
+    max-height: 760px;
     opacity: 1;
   }
   .cal-body-wrap.collapsed {
@@ -317,9 +383,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     padding: 5px 2px;
-    min-height: 68px;
+    min-height: 54px;
     border-radius: 10px;
     border: 1.5px solid transparent;
     cursor: pointer;
@@ -327,14 +393,24 @@
     user-select: none;
   }
   @media (min-width: 768px) {
-    .cal-cell { min-height: 74px; padding: 6px 4px; }
+    .cal-cell { min-height: 60px; padding: 6px 4px; }
   }
-  .cal-cell:hover { background: #faf9f6; }
-  .cal-cell.muted { opacity: 0.35; }
+  .cal-cell:hover { background: #FAF8F4; }
+  .cal-cell.muted { opacity: 0.34; }
   .cal-cell.selected {
     border-color: var(--gold);
     background: var(--gold-soft);
-    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.12);
+    box-shadow: 0 2px 8px rgba(184, 134, 11, 0.14);
+  }
+  .cal-cell.selected::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
   }
   .cal-cell.today::before {
     content: "";
@@ -346,49 +422,42 @@
     border-radius: 50%;
     background: var(--accent);
   }
+  .cal-row1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    line-height: 1.15;
+  }
   .cal-day-num {
     font-size: 15px;
     font-weight: 700;
-    line-height: 1.15;
     color: var(--ink);
   }
   .cal-cell.weekend .cal-day-num { color: var(--weekend); }
+  .cal-term-mini {
+    font-size: 9px;
+    font-weight: 700;
+    color: #BE185D;
+    background: #FCE7F3;
+    padding: 0 3px;
+    border-radius: 3px;
+    line-height: 1.35;
+  }
   .cal-lunar {
     font-size: 10px;
     color: var(--mute);
-    line-height: 1.2;
+    line-height: 1.25;
     margin-top: 1px;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  .cal-term {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 600;
-    color: #be185d;
-    background: #fce7f3;
-    padding: 0 4px;
-    border-radius: 4px;
-    line-height: 1.4;
-    margin-top: 1px;
   }
   .cal-gz {
     font-size: 10px;
     color: var(--light-mute);
-    line-height: 1.1;
-  }
-  .cal-star {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 0 4px;
-    border-radius: 4px;
-    line-height: 1.35;
-    margin-top: 1px;
+    line-height: 1.15;
   }
 
-  /* 日期摘要與時間控制列 */
+  /* 選中日期摘要條 */
   .date-summary {
     margin-top: 12px;
     padding-top: 12px;
@@ -399,11 +468,19 @@
     justify-content: space-between;
     gap: 10px;
   }
-  .date-info {
+  .date-info-btn {
+    flex: 1 1 280px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
+    text-align: left;
+    padding: 6px 8px;
+    margin: -6px -8px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease;
   }
+  .date-info-btn:hover { background: #FAF8F4; }
   .date-title-row {
     display: flex;
     flex-wrap: wrap;
@@ -411,14 +488,30 @@
     gap: 6px;
   }
   .date-title {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
     margin: 0;
   }
   .lunar-line {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--mute);
   }
+  .summary-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-top: 1px;
+  }
+  .open-card-btn {
+    background: var(--gold-soft);
+    border-color: #EBD494;
+    color: #8A6100;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+  .open-card-btn:hover { background: #FEF3C7; border-color: var(--gold); }
   .time-controls {
     display: flex;
     flex-wrap: wrap;
@@ -436,9 +529,9 @@
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
-    background: #fff7ed;
-    color: #9a3412;
-    border: 1px solid #fed7aa;
+    background: #FFF7ED;
+    color: #9A3412;
+    border: 1px solid #FED7AA;
     margin: 0 auto;
     width: fit-content;
     max-width: 100%;
@@ -446,12 +539,12 @@
   }
   .late-zi-banner.show { display: inline-flex; }
   .late-zi-banner.next-day {
-    background: #eff6ff;
-    color: #1d4ed8;
-    border-color: #bfdbfe;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border-color: #BFDBFE;
   }
 
-  /* 3. 四柱干支卡片列 */
+  /* 3. 四柱干支卡片 */
   .pillars-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -487,17 +580,17 @@
     .pillar-val { font-size: 23px; letter-spacing: 2px; }
   }
 
-  /* 4. 緊湊型 13 格時辰選擇列（含早子與晚子） */
+  /* 4. 緊湊 13 格時辰選擇列 */
   .hours-wrap {
     display: flex;
     gap: 5px;
     overflow-x: auto;
     padding: 2px 1px 4px;
     scrollbar-width: thin;
-    scrollbar-color: #d6d3cb transparent;
+    scrollbar-color: #D6CFC2 transparent;
   }
   .hours-wrap::-webkit-scrollbar { height: 4px; }
-  .hours-wrap::-webkit-scrollbar-thumb { background: #d6d3cb; border-radius: 99px; }
+  .hours-wrap::-webkit-scrollbar-thumb { background: #D6CFC2; border-radius: 99px; }
 
   .hour-card {
     flex: 0 0 auto;
@@ -522,11 +615,11 @@
     }
     .hour-card { min-width: 0; }
   }
-  .hour-card:hover { border-color: #d6d3cb; background: #faf9f6; }
+  .hour-card:hover { border-color: #D6CFC2; background: #FAF8F4; }
   .hour-card.active {
     border-color: var(--gold);
     background: var(--gold-soft);
-    box-shadow: 0 1px 6px rgba(217, 119, 6, 0.14);
+    box-shadow: 0 1px 6px rgba(184, 134, 11, 0.14);
   }
   .hour-range {
     font-size: 10px;
@@ -537,8 +630,7 @@
   .hour-tag {
     font-size: 9px;
     color: var(--accent);
-    font-weight: 600;
-    line-height: 1.1;
+    font-weight: 700;
   }
   .hour-gz {
     font-size: 13px;
@@ -546,7 +638,6 @@
     line-height: 1.25;
     margin: 2px 0 4px;
     white-space: nowrap;
-    letter-spacing: 0.5px;
   }
   .hour-badge {
     width: 20px;
@@ -560,7 +651,7 @@
     line-height: 1;
   }
 
-  /* 5. 飛星九宮盤區 */
+  /* 5. 飛星九宮盤 */
   .section-head {
     display: flex;
     flex-wrap: wrap;
@@ -591,21 +682,6 @@
     align-items: center;
     gap: 8px;
   }
-  .chk-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
-    font-size: 12px;
-    color: var(--mute);
-    user-select: none;
-  }
-  .chk-label input {
-    width: 14px;
-    height: 14px;
-    accent-color: var(--accent);
-    cursor: pointer;
-  }
 
   .charts-grid {
     display: grid;
@@ -620,15 +696,12 @@
     gap: 6px;
   }
   .chart-box {
-    background: #faf9f6;
+    background: #FAF8F4;
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
     padding: 10px;
   }
-  .charts-grid.compact .chart-box {
-    padding: 6px 5px;
-    border-radius: 10px;
-  }
+  .charts-grid.compact .chart-box { padding: 6px 5px; border-radius: 10px; }
   .chart-head {
     display: flex;
     flex-wrap: wrap;
@@ -637,14 +710,8 @@
     gap: 4px;
     margin-bottom: 8px;
   }
-  .charts-grid.compact .chart-head {
-    justify-content: center;
-    margin-bottom: 5px;
-  }
-  .chart-title {
-    font-size: 15px;
-    font-weight: 700;
-  }
+  .charts-grid.compact .chart-head { justify-content: center; margin-bottom: 5px; }
+  .chart-title { font-size: 15px; font-weight: 700; }
   .charts-grid.compact .chart-title { font-size: 12px; }
   .charts-grid.compact .chart-sub { display: none; }
 
@@ -670,10 +737,10 @@
     user-select: none;
   }
   .palace:hover { filter: brightness(0.97); }
-  .palace.center-cell { border-style: dashed; border-color: rgba(0, 0, 0, 0.14); }
+  .palace.center-cell { border-style: dashed; border-color: rgba(0, 0, 0, 0.16); }
   .palace.hl {
     border: 2px solid var(--accent);
-    box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.18);
+    box-shadow: 0 0 0 2px rgba(180, 59, 42, 0.18);
     z-index: 2;
   }
   .pal-dir {
@@ -701,21 +768,17 @@
     font-size: 10px;
     line-height: 1;
   }
-
-  .charts-grid.compact .palace {
-    font-size: 16px;
-    border-radius: 5px;
-  }
+  .charts-grid.compact .palace { font-size: 16px; border-radius: 5px; }
   .charts-grid.compact .pal-dir,
   .charts-grid.compact .pal-el,
   .charts-grid.compact .pal-flag { display: none; }
 
-  /* 宮位跨盤詳解條 */
+  /* 跨盤方位詳解條 */
   .inspector {
     display: none;
     margin-top: 12px;
     padding: 12px 14px;
-    background: #faf9f6;
+    background: #FAF8F4;
     border: 1px solid var(--line);
     border-left: 4px solid var(--accent);
     border-radius: var(--radius-md);
@@ -735,23 +798,15 @@
     align-items: center;
     gap: 8px;
   }
-  .insp-stars {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 6px;
-  }
+  .insp-stars { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
   .insp-chip {
     font-size: 12px;
     padding: 2px 8px;
     border-radius: 7px;
-    background: #ffffff;
+    background: #FFFFFF;
     border: 1px solid var(--line);
   }
-  .insp-combos {
-    font-size: 12px;
-    color: var(--mute);
-  }
+  .insp-combos { font-size: 12px; color: var(--mute); }
 
   /* 五行圖例 */
   .legend {
@@ -767,6 +822,7 @@
     padding: 3px 9px;
     border-radius: 999px;
     font-weight: 600;
+    border: 1px solid var(--el-bd, transparent);
   }
 
   /* 6. 雙欄分析區 */
@@ -778,22 +834,20 @@
   @media (min-width: 840px) {
     .two-col { grid-template-columns: 1fr 1.15fr; gap: 16px; }
   }
-
-  /* 評分標準展開盒 */
   .score-help-btn {
     padding: 3px 8px;
     font-size: 11px;
     border-radius: 999px;
     color: var(--mute);
-    background: #f1efe9;
+    background: #EFECE5;
     border: none;
   }
-  .score-help-btn:hover { color: var(--ink); background: #e7e4dc; }
+  .score-help-btn:hover { color: var(--ink); background: #E5E0D6; }
   .score-help-box {
     display: none;
     margin-bottom: 12px;
     padding: 10px 12px;
-    background: #faf9f6;
+    background: #FAF8F4;
     border: 1px solid var(--line);
     border-radius: 10px;
     font-size: 12px;
@@ -803,7 +857,6 @@
   .score-help-box.open { display: block; }
   .score-help-box strong { color: var(--ink); }
 
-  /* 疊加綜合盤 */
   .comp-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -824,30 +877,24 @@
   }
   .comp-pal.hl {
     border: 2px solid var(--accent);
-    box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.18);
+    box-shadow: 0 0 0 2px rgba(180, 59, 42, 0.18);
   }
   .comp-nums {
     display: flex;
     gap: 4px;
     font-size: 15px;
     font-weight: 800;
-    letter-spacing: 0.5px;
   }
   .comp-score {
     font-size: 11px;
     font-weight: 700;
     padding: 1px 7px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.82);
     color: var(--ink);
   }
-  .comp-note {
-    margin-top: 10px;
-    font-size: 12px;
-    color: var(--mute);
-  }
+  .comp-note { margin-top: 10px; font-size: 12px; color: var(--mute); }
 
-  /* 自動分析篩選與列表 */
   .filter-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -858,19 +905,16 @@
     padding: 4px 10px;
     font-size: 12px;
     border-radius: 999px;
-    background: #f1efe9;
+    background: #EFECE5;
     border: 1px solid transparent;
     color: var(--mute);
   }
-  .filter-tab.active {
-    background: var(--ink);
-    color: #ffffff;
-  }
+  .filter-tab.active { background: var(--ink); color: #FFFFFF; }
   .alerts-list {
     display: flex;
     flex-direction: column;
     gap: 7px;
-    max-height: 430px;
+    max-height: 420px;
     overflow-y: auto;
     padding-right: 2px;
   }
@@ -884,43 +928,332 @@
     line-height: 1.5;
     border-left: 4px solid;
   }
-  .alert-row.hi   { background: #fef2f2; border-color: #d62f26; }
-  .alert-row.mid  { background: #fffbeb; border-color: #d97706; }
-  .alert-row.ok   { background: #f0fdf4; border-color: #1e8e4e; }
-  .alert-row.info { background: #eff6ff; border-color: #1d5fd6; }
+  .alert-row.hi   { background: #FEF2F2; border-color: #DC2626; }
+  .alert-row.mid  { background: #FFFBEB; border-color: #D97706; }
+  .alert-row.ok   { background: #F0FDF4; border-color: #16A34A; }
+  .alert-row.info { background: #EFF6FF; border-color: #2563EB; }
   .alert-badge {
     flex: 0 0 auto;
     font-size: 11px;
     font-weight: 700;
     padding: 1px 6px;
     border-radius: 5px;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.88);
     color: var(--ink);
     margin-top: 1px;
   }
 
-  /* 頁尾 */
+  /* 7. 底部風水與擇日工具箱 */
+  .toolbox-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .toolbox-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .tool-card {
+    background: #FAF8F4;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .tool-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+  .tool-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tool-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .tool-title { font-size: 15px; font-weight: 700; margin: 0; }
+  .tool-desc { font-size: 12px; color: var(--mute); margin: 4px 0 0; line-height: 1.55; }
+  .tool-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--ink);
+    color: #FFFFFF;
+    transition: background 0.15s;
+  }
+  .tool-link-btn:hover { background: #374151; }
+  .tool-link-btn.accent-btn { background: var(--accent); }
+  .tool-link-btn.accent-btn:hover { background: #962E20; }
+
   .footer {
     font-size: 12px;
     color: var(--mute);
     line-height: 1.65;
-    padding: 4px 4px 16px;
+    padding: 2px 4px 12px;
+  }
+
+  /* 8. 當日通勝與日盤小卡（Modal / Mobile Bottom Sheet） */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(28, 25, 23, 0.56);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 640px) {
+    .modal-backdrop { align-items: center; padding: 16px; }
+  }
+  .modal-sheet {
+    width: 100%;
+    max-width: 620px;
+    max-height: 92vh;
+    background: var(--bg);
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    animation: sheetUp 0.22s ease-out;
+  }
+  @media (min-width: 640px) {
+    .modal-sheet { border-radius: 18px; }
+  }
+  @keyframes sheetUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .modal-head {
+    background: linear-gradient(135deg, #8F2519, #B43B2A);
+    color: #FFFFFF;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .modal-date {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0;
+  }
+  .modal-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 3px;
+  }
+  .modal-gz-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.95);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { background: rgba(255, 255, 255, 0.3); }
+
+  .modal-body {
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  .m-card {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .m-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-left: 3px solid var(--accent);
+    padding-left: 8px;
+  }
+
+  /* 小卡四格核心摘要 */
+  .m-core-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .m-core-item {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .m-core-item.wide {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .m-core-lbl { font-size: 11px; color: var(--mute); font-weight: 600; }
+  .m-core-val { font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .m-core-meta { font-size: 11px; color: var(--mute); }
+
+  /* 迷你 3x3 日盤九宮格 */
+  .mini-lo {
+    display: grid;
+    grid-template-columns: repeat(3, 28px);
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .mini-cell {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    border: 1px solid var(--el-bd, transparent);
+  }
+  .mini-cell.c { border-style: dashed; border-color: rgba(0, 0, 0, 0.25); }
+
+  /* 禁忌檢核條 */
+  .taboo-ok {
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    color: #15803D;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .taboo-warn {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+  .month-warn {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    color: #92400E;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .purpose-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .p-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .p-tag.ok { background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
+  .p-tag.warn { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+  .p-tag.no { background: #F3F4F6; color: #9CA3AF; border: 1px solid #E5E7EB; }
+
+  .m-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #B43B2A, #962E20);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(180, 59, 42, 0.22);
+  }
+  .m-cta-btn:hover { filter: brightness(1.06); }
+
+  .modal-foot {
+    background: #FFFFFF;
+    border-top: 1px solid var(--line);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
   }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- 1. 頂部標題列 -->
+  <!-- 1. 頂部導覽列（整合外部工具入口） -->
   <header class="top-bar">
     <div class="brand">
-      <h1>玄空飛星萬年曆</h1>
-      <div class="brand-sub">節氣精算 · 五行配色 · 流年流月流日流時</div>
+      <div class="brand-seal">星</div>
+      <div>
+        <h1>玄空飛星萬年曆</h1>
+        <div class="brand-sub">節氣精算 · 五行配色 · 流年流月流日流時</div>
+      </div>
     </div>
-    <div class="top-actions">
-      <button class="primary" id="btnNow" type="button">今天 / 現在</button>
-      <button id="btnSettings" type="button">設定 ▾</button>
-    </div>
+    <nav class="nav-pills" aria-label="工具切換">
+      <span class="nav-pill current">✦ 飛星萬年曆</span>
+      <a class="nav-pill" href="https://seeingthesoul.github.io/goodday/" target="_blank" rel="noopener noreferrer">📅 擇日小幫手 ↗</a>
+      <a class="nav-pill" href="https://seeingthesoul.github.io/fengshui/" target="_blank" rel="noopener noreferrer">🧭 風水座向 ↗</a>
+    </nav>
   </header>
 
   <!-- 設定抽屜（預設收合） -->
@@ -944,28 +1277,34 @@
             <button data-late="1" type="button">23:00 換日</button>
           </div>
         </div>
+        <label class="chk-label">
+          <input type="checkbox" id="chkAutoPopup" checked>
+          <span>點擊月曆日期時自動彈出當日小卡</span>
+        </label>
       </div>
       <div class="setting-note">
-        <strong>換日規則說明：</strong>預設 <strong>00:00 換日</strong>（晚子時 23:00–23:59 日柱與流日盤維持當日，時柱與時盤順接亥時之後即次日子時）。若切換為 <strong>23:00 換日</strong>，則 23:00 起日柱、流日盤與時柱皆直接計入次日。
+        <strong>換日規則說明：</strong>預設 <strong>00:00 換日</strong>（晚子時 23:00–23:59 日柱與流日盤維持當日，時柱與時盤順接亥時之後即次日子時）。切換為 <strong>23:00 換日</strong> 後，23:00 起日柱、日盤與時柱皆計入次日。
       </div>
     </div>
   </div>
 
-  <!-- 2. 月曆區塊（頁面最上方核心區） -->
+  <!-- 2. 精簡置頂月曆 -->
   <section class="card">
     <div class="cal-toolbar">
       <div class="cal-nav-left">
         <button class="icon-btn" id="prevMonth" type="button" title="上個月">‹</button>
-        <select id="selYear"></select>
-        <select id="selMonth"></select>
+        <select id="selYear" aria-label="選擇年份"></select>
+        <select id="selMonth" aria-label="選擇月份"></select>
         <button class="icon-btn" id="nextMonth" type="button" title="下個月">›</button>
+        <button class="primary" id="btnNow" type="button">今天</button>
       </div>
       <div class="cal-nav-right">
         <div class="segmented" id="lateSegMain" title="切換 00:00 或 23:00 換日">
           <button class="active" data-late="0" type="button">00:00 換日</button>
           <button data-late="1" type="button">23:00 換日</button>
         </div>
-        <button class="ghost" id="btnToggleCal" type="button">收合月曆 ▴</button>
+        <button id="btnSettings" type="button">設定 ▾</button>
+        <button class="ghost" id="btnToggleCal" type="button">收合 ▴</button>
       </div>
     </div>
 
@@ -976,20 +1315,22 @@
       <div class="cal-grid" id="calGrid"></div>
     </div>
 
-    <!-- 日期摘要與時間控制列 -->
+    <!-- 選中日期摘要條 -->
     <div class="date-summary">
-      <div class="date-info">
+      <div class="date-info-btn" id="dateSummaryTrigger" role="button" tabindex="0" title="點擊開啟當日通勝與日盤小卡">
         <div class="date-title-row">
           <h2 class="date-title" id="dateTitle"></h2>
           <span class="pill accent" id="tagPeriod"></span>
-          <span class="pill blue" id="tagDun"></span>
           <span class="pill amber" id="tagTerm"></span>
         </div>
         <div class="lunar-line" id="lunarLine"></div>
+        <div class="summary-tags" id="summaryTags"></div>
       </div>
+
       <div class="time-controls">
-        <select id="selHour" title="選擇小時"></select>
-        <select id="selMin" title="選擇分鐘"></select>
+        <button class="open-card-btn" id="btnOpenDayCard" type="button">當日小卡 ›</button>
+        <select id="selHour" aria-label="選擇小時"></select>
+        <select id="selMin" aria-label="選擇分鐘"></select>
         <button id="btnPrevDay" type="button">‹ 日</button>
         <button id="btnNextDay" type="button">日 ›</button>
         <button id="btnPrevHour" type="button">‹ 時</button>
@@ -1001,14 +1342,14 @@
   <!-- 晚子時（23:00–23:59）提示膠囊 -->
   <div class="late-zi-banner" id="lateZiBanner"></div>
 
-  <!-- 3. 四柱干支卡片列 -->
+  <!-- 3. 四柱干支卡片 -->
   <section class="pillars-grid" id="pillarsGrid"></section>
 
-  <!-- 4. 緊湊型 13 格時辰選擇列（含早子與晚子） -->
+  <!-- 4. 緊湊 13 格時辰列 -->
   <section class="hours-wrap" id="hoursWrap"></section>
 
-  <!-- 5. 飛星九宮盤區 -->
-  <section class="card">
+  <!-- 5. 玄空飛星九宮盤 -->
+  <section class="card" id="chartsSection">
     <div class="section-head">
       <h2 class="section-title">玄空飛星盤</h2>
       <div class="head-tools">
@@ -1028,19 +1369,18 @@
     <!-- 跨盤聯動宮位詳解條 -->
     <div class="inspector" id="palaceInspector"></div>
 
-    <!-- 五行配色圖例 -->
+    <!-- 五行圖例 -->
     <div class="legend">
       <span class="el-1">水：1白 · 壬癸亥子</span>
       <span class="el-3">木：3碧 4綠 · 甲乙寅卯</span>
       <span class="el-9">火：9紫 · 丙丁巳午</span>
-      <span class="el-6">金：6白 7赤 · 庚辛申酉</span>
       <span class="el-2">土：2黑 5黃 8白 · 戊己辰戌丑未</span>
+      <span class="el-6">金：6白 7赤 · 庚辛申酉</span>
     </div>
   </section>
 
   <!-- 6. 雙欄分析區 -->
   <div class="two-col">
-    <!-- 左：疊加綜合盤 -->
     <section class="card">
       <div class="section-head">
         <div style="display:flex;align-items:center;gap:8px;">
@@ -1057,26 +1397,75 @@
       <div class="comp-note">每格由左至右：運・年・月・日・時；點擊任意宮位可與上方飛星盤跨盤聯動對照。</div>
     </section>
 
-    <!-- 右：自動分析與特別提示 -->
     <section class="card">
       <div class="section-head" style="margin-bottom:8px;">
         <h2 class="section-title">自動分析與特別提示</h2>
       </div>
       <div class="filter-tabs" id="filterTabs">
         <button class="filter-tab active" data-filter="all" type="button">全部</button>
-        <button class="filter-tab" data-filter="alert" type="button">凶煞警示</button>
-        <button class="filter-tab" data-filter="good" type="button">吉方吉時</button>
-        <button class="filter-tab" data-filter="term" type="button">節氣氣場</button>
+        <button class="filter-tab" data-filter="alert" type="button">警示</button>
+        <button class="filter-tab" data-filter="good" type="button">吉方</button>
+        <button class="filter-tab" data-filter="term" type="button">節氣與時辰</button>
       </div>
       <div class="alerts-list" id="alertsList"></div>
     </section>
   </div>
 
-  <!-- 頁尾說明 -->
-  <footer class="footer">
-    說明：流年與流月飛星以太陽黃經二分法精算之立春及十二節氣交接時刻為界；流日採冬至後陽遁順飛、夏至後陰遁逆飛，以最近冬／夏至之甲子日為符頭起算；流時依日支三元起局。預設 00:00 換日（晚子時日柱維持當日、時柱順接次日子時），亦可隨時切換 23:00 換日。評分與風水分析僅供參考。
-  </footer>
+  <!-- 7. 底部風水與擇日工具箱 -->
+  <section class="card">
+    <div class="section-head" style="margin-bottom:10px;">
+      <h2 class="section-title">風水與擇日工具箱</h2>
+    </div>
+    <div class="toolbox-grid">
+      <div class="tool-card">
+        <div class="tool-head">
+          <div class="tool-icon">📅</div>
+          <div>
+            <h3 class="tool-title">擇日小幫手（2026–2040）</h3>
+            <p class="tool-desc">支援多年吉日條件篩選、個人日主相沖日／月自動排除，以及開業、入伙、結婚、訂婚、睇醫生、立契約等常用事項一鍵速選。</p>
+          </div>
+        </div>
+        <a class="tool-link-btn accent-btn" href="https://seeingthesoul.github.io/goodday/" target="_blank" rel="noopener noreferrer">前往「擇日小幫手」↗</a>
+      </div>
 
+      <div class="tool-card">
+        <div class="tool-head">
+          <div class="tool-icon">🧭</div>
+          <div>
+            <h3 class="tool-title">八宅與玄空座向分析器</h3>
+            <p class="tool-desc">支援實測座向與門口角度、互動電子羅盤、宅主命卦配對、流年飛星、單位平面圖疊加九宮格與 1200×1680 高解析飛星海報匯出。</p>
+          </div>
+        </div>
+        <a class="tool-link-btn" href="https://seeingthesoul.github.io/fengshui/" target="_blank" rel="noopener noreferrer">前往「八宅與玄空座向分析器」↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    說明：流年與流月飛星以太陽黃經二分法精算之立春及十二節氣交接時刻為界；流日採冬至後陽遁順飛、夏至後陰遁逆飛，以最近冬／夏至之甲子日為符頭起算；流時依日支三元起局。預設 00:00 換日（晚子時日柱維持當日、時柱順接次日子時），亦可隨時切換 23:00 換日。通勝評語與風水評分僅供參考。
+  </footer>
+</div>
+
+<!-- 8. 當日通勝與日盤小卡（Modal / Mobile Bottom Sheet） -->
+<div class="modal-backdrop" id="dayCardModal" role="dialog" aria-modal="true" aria-labelledby="modalDateTitle">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div>
+        <h3 class="modal-date" id="modalDateTitle"></h3>
+        <div class="modal-sub" id="modalLunarSub"></div>
+        <div class="modal-gz-pill" id="modalGzPill"></div>
+      </div>
+      <button class="modal-close" id="btnCloseModal" type="button" aria-label="關閉">✕</button>
+    </div>
+
+    <div class="modal-body" id="modalBody"></div>
+
+    <div class="modal-foot">
+      <button id="btnModalPrev" type="button">◀ 前一日</button>
+      <button class="primary" id="btnModalCharts" type="button">查看飛星盤</button>
+      <button id="btnModalNext" type="button">後一日 ▶</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1086,32 +1475,32 @@
   // ==================== 1. 基礎常數與五行工具 ====================
   const GAN = "甲乙丙丁戊己庚辛壬癸";
   const ZHI = "子丑寅卯辰巳午未申酉戌亥";
-  const WEEKDAYS = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
-  const DIRS = ["SE", "S", "SW", "E", "C", "W", "NE", "N", "NW"];
-  const DN = { SE: "東南", S: "南", SW: "西南", E: "東", C: "中宮", W: "西", NE: "東北", N: "北", NW: "西北" };
-  const DEL = { SE: "木", S: "火", SW: "土", E: "木", C: "土", W: "金", NE: "土", N: "水", NW: "金" };
-  const FLY = ["NW", "W", "NE", "S", "N", "SW", "E", "SE"];
+  const ZODIACS = ["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
+  const WEEKDAYS = ["週日","週一","週二","週三","週四","週五","週六"];
+  const DIRS = ["SE","S","SW","E","C","W","NE","N","NW"];
+  const DN = { SE:"東南", S:"南", SW:"西南", E:"東", C:"中宮", W:"西", NE:"東北", N:"北", NW:"西北" };
+  const DEL = { SE:"木", S:"火", SW:"土", E:"木", C:"土", W:"金", NE:"土", N:"水", NW:"金" };
+  const FLY = ["NW","W","NE","S","N","SW","E","SE"];
 
   const STAR = {
-    1: "一白貪狼", 2: "二黑巨門", 3: "三碧祿存",
-    4: "四綠文曲", 5: "五黃廉貞", 6: "六白武曲",
-    7: "七赤破軍", 8: "八白左輔", 9: "九紫右弼"
+    1:"一白貪狼", 2:"二黑巨門", 3:"三碧祿存",
+    4:"四綠文曲", 5:"五黃廉貞", 6:"六白武曲",
+    7:"七赤破軍", 8:"八白左輔", 9:"九紫右弼"
   };
-  const STAR_EL = { 1: "水", 2: "土", 3: "木", 4: "木", 5: "土", 6: "金", 7: "金", 8: "土", 9: "火" };
+  const STAR_SHORT = { 1:"1白", 2:"2黑", 3:"3碧", 4:"4綠", 5:"5黃", 6:"6白", 7:"7赤", 8:"8白", 9:"9紫" };
+  const STAR_EL = { 1:"水", 2:"土", 3:"木", 4:"木", 5:"土", 6:"金", 7:"金", 8:"土", 9:"火" };
 
-  // 天干地支五行對應
   const GZ_CLS = {
-    "壬": "txt-1", "癸": "txt-1", "亥": "txt-1", "子": "txt-1",
-    "甲": "txt-3", "乙": "txt-3", "寅": "txt-3", "卯": "txt-3",
-    "丙": "txt-9", "丁": "txt-9", "巳": "txt-9", "午": "txt-9",
-    "戊": "txt-2", "己": "txt-2", "辰": "txt-2", "戌": "txt-2", "丑": "txt-2", "未": "txt-2",
-    "庚": "txt-6", "辛": "txt-6", "申": "txt-6", "酉": "txt-6"
+    "壬":"txt-1", "癸":"txt-1", "亥":"txt-1", "子":"txt-1",
+    "甲":"txt-3", "乙":"txt-3", "寅":"txt-3", "卯":"txt-3",
+    "丙":"txt-9", "丁":"txt-9", "巳":"txt-9", "午":"txt-9",
+    "戊":"txt-2", "己":"txt-2", "辰":"txt-2", "戌":"txt-2", "丑":"txt-2", "未":"txt-2",
+    "庚":"txt-6", "辛":"txt-6", "申":"txt-6", "酉":"txt-6"
   };
 
-  // 疊加盤單星分數與盤層權重
-  const SC = { 1: 2, 2: -3, 3: -2, 4: 1, 5: -4, 6: 1, 7: -2, 8: 1, 9: 3 };
-  const W = { p: 3, y: 3, m: 2, d: 1, h: 1 };
-  const FULL = [["p", "運"], ["y", "年"], ["m", "月"], ["d", "日"], ["h", "時"]];
+  const SC = { 1:2, 2:-3, 3:-2, 4:1, 5:-4, 6:1, 7:-2, 8:1, 9:3 };
+  const W = { p:3, y:3, m:2, d:1, h:1 };
+  const FULL = [["p","運"],["y","年"],["m","月"],["d","日"],["h","時"]];
 
   const mod = (a, n) => ((a % n) + n) % n;
   const wrap = n => mod(n - 1, 9) + 1;
@@ -1133,7 +1522,88 @@
     return o;
   }
 
-  // ==================== 2. 天文節氣與飛星精算引擎 ====================
+  // ==================== 2. 農曆引擎（2025–2040 精確新月表 + Intl 備援） ====================
+  const NEWMOON_TABLE = [
+    [2025,11,false,"2025-12-20"], [2025,12,false,"2026-01-19"],
+    [2026,1,false,"2026-02-17"], [2026,2,false,"2026-03-19"], [2026,3,false,"2026-04-17"], [2026,4,false,"2026-05-17"], [2026,5,false,"2026-06-15"], [2026,6,false,"2026-07-14"], [2026,7,false,"2026-08-13"], [2026,8,false,"2026-09-11"], [2026,9,false,"2026-10-10"], [2026,10,false,"2026-11-09"], [2026,11,false,"2026-12-09"], [2026,12,false,"2027-01-08"],
+    [2027,1,false,"2027-02-06"], [2027,2,false,"2027-03-08"], [2027,3,false,"2027-04-07"], [2027,4,false,"2027-05-06"], [2027,5,false,"2027-06-05"], [2027,6,false,"2027-07-04"], [2027,7,false,"2027-08-02"], [2027,8,false,"2027-09-01"], [2027,9,false,"2027-09-30"], [2027,10,false,"2027-10-29"], [2027,11,false,"2027-11-28"], [2027,12,false,"2027-12-28"],
+    [2028,1,false,"2028-01-26"], [2028,2,false,"2028-02-25"], [2028,3,false,"2028-03-26"], [2028,4,false,"2028-04-24"], [2028,5,false,"2028-05-23"], [2028,5,true,"2028-06-22"], [2028,6,false,"2028-07-22"], [2028,7,false,"2028-08-20"], [2028,8,false,"2028-09-18"], [2028,9,false,"2028-10-18"], [2028,10,false,"2028-11-16"], [2028,11,false,"2028-12-16"], [2028,12,false,"2029-01-15"],
+    [2029,1,false,"2029-02-13"], [2029,2,false,"2029-03-15"], [2029,3,false,"2029-04-14"], [2029,4,false,"2029-05-13"], [2029,5,false,"2029-06-12"], [2029,6,false,"2029-07-11"], [2029,7,false,"2029-08-10"], [2029,8,false,"2029-09-08"], [2029,9,false,"2029-10-08"], [2029,10,false,"2029-11-06"], [2029,11,false,"2029-12-05"], [2029,12,false,"2030-01-04"],
+    [2030,1,false,"2030-02-03"], [2030,2,false,"2030-03-04"], [2030,3,false,"2030-04-03"], [2030,4,false,"2030-05-02"], [2030,5,false,"2030-06-01"], [2030,6,false,"2030-07-01"], [2030,7,false,"2030-07-30"], [2030,8,false,"2030-08-29"], [2030,9,false,"2030-09-27"], [2030,10,false,"2030-10-27"], [2030,11,false,"2030-11-25"], [2030,12,false,"2030-12-25"],
+    [2031,1,false,"2031-01-23"], [2031,2,false,"2031-02-21"], [2031,3,false,"2031-03-23"], [2031,3,true,"2031-04-21"], [2031,4,false,"2031-05-21"], [2031,5,false,"2031-06-19"], [2031,6,false,"2031-07-18"], [2031,7,false,"2031-08-17"], [2031,8,false,"2031-09-15"], [2031,9,false,"2031-10-15"], [2031,10,false,"2031-11-13"], [2031,11,false,"2031-12-13"], [2031,12,false,"2032-01-11"],
+    [2032,1,false,"2032-02-11"], [2032,2,false,"2032-03-11"], [2032,3,false,"2032-04-10"], [2032,4,false,"2032-05-09"], [2032,5,false,"2032-06-08"], [2032,6,false,"2032-07-07"], [2032,7,false,"2032-08-06"], [2032,8,false,"2032-09-04"], [2032,9,false,"2032-10-03"], [2032,10,false,"2032-11-02"], [2032,11,false,"2032-12-01"], [2032,12,false,"2032-12-31"],
+    [2033,1,false,"2033-01-31"], [2033,2,false,"2033-03-02"], [2033,3,false,"2033-04-01"], [2033,4,false,"2033-04-30"], [2033,5,false,"2033-05-30"], [2033,6,false,"2033-06-28"], [2033,7,false,"2033-07-28"], [2033,8,false,"2033-08-26"], [2033,9,false,"2033-09-25"], [2033,10,false,"2033-10-24"], [2033,11,false,"2033-11-22"], [2033,11,true,"2033-12-22"], [2033,12,false,"2034-01-20"],
+    [2034,1,false,"2034-02-19"], [2034,2,false,"2034-03-21"], [2034,3,false,"2034-04-19"], [2034,4,false,"2034-05-19"], [2034,5,false,"2034-06-17"], [2034,6,false,"2034-07-17"], [2034,7,false,"2034-08-15"], [2034,8,false,"2034-09-14"], [2034,9,false,"2034-10-13"], [2034,10,false,"2034-11-12"], [2034,11,false,"2034-12-11"], [2034,12,false,"2035-01-10"],
+    [2035,1,false,"2035-02-08"], [2035,2,false,"2035-03-10"], [2035,3,false,"2035-04-09"], [2035,4,false,"2035-05-08"], [2035,5,false,"2035-06-07"], [2035,6,false,"2035-07-06"], [2035,7,false,"2035-08-05"], [2035,8,false,"2035-09-03"], [2035,9,false,"2035-10-02"], [2035,10,false,"2035-11-01"], [2035,11,false,"2035-11-30"], [2035,12,false,"2035-12-30"],
+    [2036,1,false,"2036-01-28"], [2036,2,false,"2036-02-27"], [2036,3,false,"2036-03-28"], [2036,4,false,"2036-04-27"], [2036,5,false,"2036-05-26"], [2036,6,false,"2036-06-25"], [2036,6,true,"2036-07-24"], [2036,7,false,"2036-08-23"], [2036,8,false,"2036-09-21"], [2036,9,false,"2036-10-20"], [2036,10,false,"2036-11-19"], [2036,11,false,"2036-12-18"], [2036,12,false,"2037-01-16"],
+    [2037,1,false,"2037-02-15"], [2037,2,false,"2037-03-17"], [2037,3,false,"2037-04-16"], [2037,4,false,"2037-05-15"], [2037,5,false,"2037-06-14"], [2037,6,false,"2037-07-13"], [2037,7,false,"2037-08-11"], [2037,8,false,"2037-09-10"], [2037,9,false,"2037-10-10"], [2037,10,false,"2037-11-09"], [2037,11,false,"2037-12-07"], [2037,12,false,"2038-01-05"],
+    [2038,1,false,"2038-02-04"], [2038,2,false,"2038-03-06"], [2038,3,false,"2038-04-05"], [2038,4,false,"2038-05-04"], [2038,5,false,"2038-06-03"], [2038,6,false,"2038-07-02"], [2038,7,false,"2038-08-01"], [2038,8,false,"2038-08-30"], [2038,9,false,"2038-09-29"], [2038,10,false,"2038-10-28"], [2038,11,false,"2038-11-26"], [2038,12,false,"2038-12-26"],
+    [2039,1,false,"2039-01-24"], [2039,2,false,"2039-02-23"], [2039,3,false,"2039-03-25"], [2039,4,false,"2039-04-23"], [2039,5,false,"2039-05-23"], [2039,5,true,"2039-06-22"], [2039,6,false,"2039-07-21"], [2039,7,false,"2039-08-20"], [2039,8,false,"2039-09-18"], [2039,9,false,"2039-10-18"], [2039,10,false,"2039-11-16"], [2039,11,false,"2039-12-16"], [2039,12,false,"2040-01-14"],
+    [2040,1,false,"2040-02-12"], [2040,2,false,"2040-03-13"], [2040,3,false,"2040-04-12"], [2040,4,false,"2040-05-11"], [2040,5,false,"2040-06-10"], [2040,6,false,"2040-07-09"], [2040,7,false,"2040-08-08"], [2040,8,false,"2040-09-06"], [2040,9,false,"2040-10-06"], [2040,10,false,"2040-11-05"], [2040,11,false,"2040-12-04"]
+  ];
+  const NEWMOON_TS = NEWMOON_TABLE.map(([ly, lm, isLeap, ds]) => {
+    const [y, mo, d] = ds.split("-").map(Number);
+    return { ly, lm, isLeap, ts: Date.UTC(y, mo - 1, d) };
+  });
+  const LUNAR_DAYS = ["","初一","初二","初三","初四","初五","初六","初七","初八","初九","初十",
+    "十一","十二","十三","十四","十五","十六","十七","十八","十九","二十",
+    "廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"];
+  const LUNAR_MONTHS = ["","正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","冬月","臘月"];
+  const LUNAR_MONTH_MAP = {
+    "1":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9,"10":10,"11":11,"12":12,
+    "正月":1,"二月":2,"三月":3,"四月":4,"五月":5,"六月":6,"七月":7,"八月":8,"九月":9,"十月":10,"冬月":11,"十一月":11,"臘月":12,"十二月":12
+  };
+  let lunarFmt = null;
+  try {
+    lunarFmt = new Intl.DateTimeFormat("zh-Hant-u-ca-chinese", { month: "long", day: "numeric", timeZone: "UTC" });
+  } catch (e) {}
+
+  function getLunarInfo(y, m, d) {
+    const ts = Date.UTC(y, m - 1, d);
+    if (ts >= NEWMOON_TS[0].ts && ts <= Date.UTC(2040, 11, 31)) {
+      let idx = -1;
+      for (let i = 0; i < NEWMOON_TS.length; i++) {
+        if (NEWMOON_TS[i].ts <= ts) idx = i; else break;
+      }
+      if (idx >= 0) {
+        const rec = NEWMOON_TS[idx];
+        const dayNum = Math.round((ts - rec.ts) / 86400000) + 1;
+        if (dayNum >= 1 && dayNum <= 30) {
+          const nextRec = NEWMOON_TS[idx + 1];
+          const isHui = nextRec ? (ts + 86400000 === nextRec.ts) : false;
+          const moName = (rec.isLeap ? "閏" : "") + LUNAR_MONTHS[rec.lm];
+          const dayName = LUNAR_DAYS[dayNum];
+          return {
+            lunarMonth: rec.lm, isLeap: rec.isLeap, day: dayNum,
+            month: moName, dayName, short: dayNum === 1 ? moName : dayName,
+            special: dayNum === 1 ? "朔日" : dayNum === 15 ? "望日" : isHui ? "晦日" : ""
+          };
+        }
+      }
+    }
+    if (!lunarFmt) return { lunarMonth: 0, isLeap: false, day: 0, month: "", dayName: "", short: "", special: "" };
+    try {
+      const dt = new Date(Date.UTC(y, m - 1, d, 12));
+      const parts = lunarFmt.formatToParts(dt);
+      let moRaw = "", dayRaw = "";
+      parts.forEach(p => { if (p.type === "month") moRaw = p.value; if (p.type === "day") dayRaw = p.value; });
+      const isLeap = moRaw.indexOf("閏") !== -1;
+      const cleanMo = moRaw.replace("閏", "");
+      const lm = LUNAR_MONTH_MAP[cleanMo] || 0;
+      const moName = (isLeap ? "閏" : "") + (lm ? LUNAR_MONTHS[lm] : cleanMo);
+      const dayNum = parseInt(dayRaw, 10) || 0;
+      const dayName = LUNAR_DAYS[dayNum] || dayRaw;
+      return {
+        lunarMonth: lm, isLeap, day: dayNum,
+        month: moName, dayName, short: dayNum === 1 ? moName : dayName,
+        special: dayNum === 1 ? "朔日" : dayNum === 15 ? "望日" : ""
+      };
+    } catch (e) {
+      return { lunarMonth: 0, isLeap: false, day: 0, month: "", dayName: "", short: "", special: "" };
+    }
+  }
+
+  // ==================== 3. 天文節氣與飛星精算 ====================
   const rad = Math.PI / 180;
   function jdOf(ms) { return ms / 86400000 + 2440587.5; }
   function msOf(jd) { return (jd - 2440587.5) * 86400000; }
@@ -1158,41 +1628,36 @@
     return (a + b) / 2;
   }
 
-  // 12 節（用於流年、流月換盤）與二至
   const termCache = {};
   function terms(Y) {
     if (termCache[Y]) return termCache[Y];
     const base = jdOf(Date.UTC(Y, 1, 4, 12));
     const t = [];
-    for (let k = 0; k <= 12; k++) {
-      t.push(solve(mod(315 + 30 * k, 360), base + k * 30.4369));
-    }
+    for (let k = 0; k <= 12; k++) t.push(solve(mod(315 + 30 * k, 360), base + k * 30.4369));
     const ws = solve(270, jdOf(Date.UTC(Y, 11, 21, 12)));
     const ss = solve(90, jdOf(Date.UTC(Y, 5, 21, 12)));
     return (termCache[Y] = { t, ws, ss });
   }
 
-  // 完整 24 節氣精算（用於月曆徽章與日期詳情列的精確節氣狀態）
   const TERMS24 = [
-    [285, "小寒", 0, 6],  [300, "大寒", 0, 20],
-    [315, "立春", 1, 4],  [330, "雨水", 1, 19],
-    [345, "驚蟄", 2, 6],  [0,   "春分", 2, 21],
-    [15,  "清明", 3, 5],  [30,  "穀雨", 3, 20],
-    [45,  "立夏", 4, 6],  [60,  "小滿", 4, 21],
-    [75,  "芒種", 5, 6],  [90,  "夏至", 5, 21],
-    [105, "小暑", 6, 7],  [120, "大暑", 6, 23],
-    [135, "立秋", 7, 8],  [150, "處暑", 7, 23],
-    [165, "白露", 8, 8],  [180, "秋分", 8, 23],
-    [195, "寒露", 9, 8],  [210, "霜降", 9, 23],
-    [225, "立冬", 10, 7], [240, "小雪", 10, 22],
-    [255, "大雪", 11, 7], [270, "冬至", 11, 22]
+    [285,"小寒",0,6,true],  [300,"大寒",0,20,false],
+    [315,"立春",1,4,true],  [330,"雨水",1,19,false],
+    [345,"驚蟄",2,6,true],  [0,"春分",2,21,false],
+    [15,"清明",3,5,true],   [30,"穀雨",3,20,false],
+    [45,"立夏",4,6,true],   [60,"小滿",4,21,false],
+    [75,"芒種",5,6,true],   [90,"夏至",5,21,false],
+    [105,"小暑",6,7,true],  [120,"大暑",6,23,false],
+    [135,"立秋",7,8,true],  [150,"處暑",7,23,false],
+    [165,"白露",8,8,true],  [180,"秋分",8,23,false],
+    [195,"寒露",9,8,true],  [210,"霜降",9,23,false],
+    [225,"立冬",10,7,true], [240,"小雪",10,22,false],
+    [255,"大雪",11,7,true], [270,"冬至",11,22,false]
   ];
   const term24ListCache = {};
   function getTerms24List(Y) {
     if (term24ListCache[Y]) return term24ListCache[Y];
-    const list = TERMS24.map(([lon, name, m, d]) => ({
-      name,
-      jd: solve(lon, jdOf(Date.UTC(Y, m, d, 12)))
+    const list = TERMS24.map(([lon, name, m, d, isJie]) => ({
+      name, isJie, jd: solve(lon, jdOf(Date.UTC(Y, m, d, 12)))
     }));
     return (term24ListCache[Y] = list);
   }
@@ -1203,27 +1668,28 @@
     if (term24MapCache[key]) return term24MapCache[key];
     const map = {};
     getTerms24List(Y).forEach(item => {
-      const [yy, mm, dd] = localDate(item.jd, tz);
-      map[yy + "-" + mm + "-" + dd] = item.name;
+      const dt = new Date(msOf(item.jd) + tz * 3600e3);
+      const yy = dt.getUTCFullYear(), mm = dt.getUTCMonth() + 1, dd = dt.getUTCDate();
+      const timeStr = `${pad(dt.getUTCHours())}:${pad(dt.getUTCMinutes())}`;
+      map[`${yy}-${mm}-${dd}`] = { name: item.name, isJie: item.isJie, time: timeStr, jd: item.jd };
     });
     return (term24MapCache[key] = map);
   }
 
+  function getTermOnDate(y, m, d, tz) {
+    return getTermMap(y, tz)[`${y}-${m}-${d}`] || null;
+  }
+
   function getLatestTerm24(jd, year) {
-    const all = [
-      ...getTerms24List(year - 1),
-      ...getTerms24List(year),
-      ...getTerms24List(year + 1)
-    ];
+    const all = [...getTerms24List(year - 1), ...getTerms24List(year), ...getTerms24List(year + 1)];
     let latest = all[0];
     for (let i = 0; i < all.length; i++) {
-      if (all[i].jd <= jd) latest = all[i];
-      else break;
+      if (all[i].jd <= jd) latest = all[i]; else break;
     }
     return latest;
   }
 
-  const TN = ["立春", "驚蟄", "清明", "立夏", "芒種", "小暑", "立秋", "白露", "寒露", "立冬", "大雪", "小寒", "立春"];
+  const TN = ["立春","驚蟄","清明","立夏","芒種","小暑","立秋","白露","寒露","立冬","大雪","小寒","立春"];
 
   function jdn(y, m, d) {
     const a = Math.floor((14 - m) / 12), Y = y + 4800 - a, M = m + 12 * a - 3;
@@ -1254,11 +1720,8 @@
     return { yang: !!best.yang, c: best.yang ? k + 1 : 9 - k, sol: best.sj };
   }
 
-  // 計算指定日 J 與步進 hStep（0..12）的時干支與時盤中宮星
   function calcHourByStep(J, tz, hStep) {
-    const di = dayIdx(J);
-    const ds = di % 10;
-    const db = di % 12;
+    const di = dayIdx(J), ds = di % 10, db = di % 12;
     const di_ = dayStarInfo(J, tz);
     const hb = hStep % 12;
     const hs = (([0, 2, 4, 6, 8][ds % 5]) + hStep) % 10;
@@ -1275,7 +1738,6 @@
     const baseJ = jdn(y, mo, d);
     const isLateZi = (h === 23);
 
-    // 換日規則與晚子時精算
     const J = (late && isLateZi) ? baseJ + 1 : baseJ;
     const hStep = isLateZi ? (late ? 0 : 12) : (h === 0 ? 0 : Math.floor((h + 1) / 2));
 
@@ -1314,99 +1776,378 @@
     };
   }
 
-  // 安全農曆計算（Intl Chinese Calendar + Fallback）
-  const LUNAR_DAYS = ["", "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
-    "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
-    "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"];
-  const LUNAR_MONTH_MAP = {
-    "1": "正月", "2": "二月", "3": "三月", "4": "四月", "5": "五月", "6": "六月",
-    "7": "七月", "8": "八月", "9": "九月", "10": "十月", "11": "冬月", "12": "臘月",
-    "正月": "正月", "二月": "二月", "三月": "三月", "四月": "四月", "五月": "五月", "六月": "六月",
-    "七月": "七月", "八月": "八月", "九月": "九月", "十月": "十月", "十一月": "冬月", "十二月": "臘月"
+  // ==================== 4. 通勝擇日引擎（建除十二日、二十八宿、禁忌、144條董公評語） ====================
+  const OFFICERS = ["建","除","滿","平","定","執","破","危","成","收","開","閉"];
+  const STARS_28 = [
+    "角宿（角木蛟）","亢宿（亢金龍）","氐宿（氐土貉）","房宿（房日兔）","心宿（心月狐）","尾宿（尾火虎）","箕宿（箕水豹）",
+    "斗宿（斗木獬）","牛宿（牛金牛）","女宿（女土蝠）","虛宿（虛日鼠）","危宿（危月燕）","室宿（室火豬）","壁宿（壁水獝）",
+    "奎宿（奎木狼）","婁宿（婁金狗）","胃宿（胃土雉）","昴宿（昴日雞）","畢宿（畢月烏）","觜宿（觜火猴）","參宿（參水猿）",
+    "井宿（井木犴）","鬼宿（鬼金羊）","柳宿（柳土獐）","星宿（星日馬）","張宿（張月鹿）","翼宿（翼火蛇）","軫宿（軫水蚓）"
+  ];
+  const STAR_INFO = {
+    "角":{lucky:"吉",desc:"角木蛟，主造作、婚嫁、出行、移徙大吉，惟忌埋葬。"},
+    "亢":{lucky:"凶",desc:"亢金龍，主口舌是非、婚姻不利，宜靜守不宜大舉動工。"},
+    "氐":{lucky:"凶",desc:"氐土貉，主放水、造作、婚嫁不利，易有損耗。"},
+    "房":{lucky:"吉",desc:"房日兔，主開張、婚嫁、上任、修造皆吉，貴人相助。"},
+    "心":{lucky:"凶",desc:"心月狐，主口舌爭訟、動土不利，大事宜避。"},
+    "尾":{lucky:"吉",desc:"尾火虎，主婚嫁、造作、開市、納財皆利，福祿綿長。"},
+    "箕":{lucky:"吉",desc:"箕水豹，主開張、修造、進財、出行皆吉，風調雨順。"},
+    "斗":{lucky:"吉",desc:"斗木獬，主招財進寶、婚嫁、造作、立契皆大吉。"},
+    "牛":{lucky:"凶",desc:"牛金牛，主婚嫁、造作不利，易有波折。"},
+    "女":{lucky:"凶",desc:"女土蝠，主婚嫁、開市、動土不利，宜低調保守。"},
+    "虛":{lucky:"凶",desc:"虛日鼠，主造作、婚嫁、開張不利，虛耗之象。"},
+    "危":{lucky:"凶",desc:"危月燕，主登高、出行、造作需防驚險，宜謹慎。"},
+    "室":{lucky:"吉",desc:"室火豬，主修造、入宅、婚嫁、開市皆大吉，興家立業。"},
+    "壁":{lucky:"吉",desc:"壁水獝，主文昌興旺、婚嫁、造作、開市、入伙皆大吉。"},
+    "奎":{lucky:"凶",desc:"奎木狼，主開市、動土、婚嫁多阻，宜讀書祈福。"},
+    "婁":{lucky:"吉",desc:"婁金狗，主婚嫁、開市、修造、立契皆吉，家道興隆。"},
+    "胃":{lucky:"吉",desc:"胃土雉，主倉廩豐盈、開業、納財、婚嫁皆吉。"},
+    "昴":{lucky:"凶",desc:"昴日雞，主口舌是非、婚嫁造作不利，大事慎用。"},
+    "畢":{lucky:"吉",desc:"畢月烏，主造作、婚嫁、開市、安葬皆大吉，福壽雙全。"},
+    "觜":{lucky:"凶",desc:"觜火猴，主口舌官非、造作婚嫁大忌，宜靜養。"},
+    "參":{lucky:"吉",desc:"參水猿，主開張、上任、婚嫁、求財皆吉，惟忌安葬。"},
+    "井":{lucky:"吉",desc:"井木犴，主造作、開市、入宅、求財皆吉，泉源不絕。"},
+    "鬼":{lucky:"凶",desc:"鬼金羊，主婚嫁、開市、造作大忌，僅宜祭祀安葬。"},
+    "柳":{lucky:"凶",desc:"柳土獐，主造作、婚嫁、動土不利，易生災耗。"},
+    "星":{lucky:"凶",desc:"星日馬，主婚嫁、開市、動土不利，宜保守。"},
+    "張":{lucky:"吉",desc:"張月鹿，主開張、婚嫁、入伙、立契皆大吉，百事順遂。"},
+    "翼":{lucky:"凶",desc:"翼火蛇，主婚嫁、造作不利，宜靜不宜動。"},
+    "軫":{lucky:"吉",desc:"軫水蚓，主開市、婚嫁、出行、立契、造作皆大吉。"}
   };
-  let lunarFmt = null;
-  try {
-    lunarFmt = new Intl.DateTimeFormat("zh-Hant-u-ca-chinese", { month: "long", day: "numeric", timeZone: "UTC" });
-  } catch (e) {}
 
-  function getLunarInfo(y, m, d) {
-    if (!lunarFmt) return { month: "", day: "", short: "" };
-    try {
-      const dt = new Date(Date.UTC(y, m - 1, d, 12));
-      const parts = lunarFmt.formatToParts(dt);
-      let moRaw = "", dayRaw = "";
-      parts.forEach(p => {
-        if (p.type === "month") moRaw = p.value;
-        if (p.type === "day") dayRaw = p.value;
-      });
-      const isLeap = moRaw.indexOf("閏") !== -1;
-      const cleanMo = moRaw.replace("閏", "");
-      const moName = (isLeap ? "閏" : "") + (LUNAR_MONTH_MAP[cleanMo] || cleanMo);
-      const dayNum = parseInt(dayRaw, 10);
-      const dayName = (!isNaN(dayNum) && LUNAR_DAYS[dayNum]) ? LUNAR_DAYS[dayNum] : dayRaw;
-      return {
-        month: moName,
-        day: dayName,
-        short: dayName === "初一" ? moName : dayName
-      };
-    } catch (e) {
-      return { month: "", day: "", short: "" };
-    }
-  }
+  const OFFICER_DETAILS = {
+    "建":{tag:"黑道",poem:"健旺之氣，萬物初始，氣勢足而根基未固。",modern:"宜：開業、立契約、結婚、起步謀劃。忌：動土、開倉、安葬。"},
+    "除":{tag:"黃道",poem:"除舊迎新，沐浴洗禮，拜神祈福，安居樂業。",modern:"宜：睇醫生、療病、祈福、大掃除、除舊迎新。"},
+    "滿":{tag:"黑道",poem:"滿載而歸，圓圓滿滿，興高采烈，得勝之時。",modern:"宜：開業、入伙、結婚、立契約、簽大單、修倉儲物。"},
+    "平":{tag:"黑道",poem:"平平安安，平平常常，不平不忿，吉凶各半。",modern:"宜：談判、協商、日常事務、平穩推進。"},
+    "定":{tag:"黃道",poem:"定如泰山，安定團結，事已成形，根基牢固。",modern:"宜：訂婚、入伙、升職、冠帶儀式、確立方案。"},
+    "執":{tag:"黃道",poem:"執日多憂，頑固不化，吉凶各半，不可大用。",modern:"宜：立契約、把握時機執行、捕捉與落實決策。"},
+    "破":{tag:"黑道",poem:"月建沖破，最喜動工，紅白喜事，十用九凶。",modern:"宜：睇醫生、療病、拆卸動工。忌：紅白喜事、開業、婚嫁。"},
+    "危":{tag:"黃道",poem:"危日驚險，做事小心，岌岌可危，凶煞占宮。",modern:"宜：安床（高枕無憂）。忌：登山、游泳等危險活動。"},
+    "成":{tag:"黃道",poem:"吉星高照，貴人接引，天皇地皇，金玉滿堂。",modern:"宜：百事大吉（結婚、開業、入伙、立契約、睇醫生、求財皆宜）。"},
+    "收":{tag:"黑道",poem:"煞集中宮，只宜回籠，收帳要債，此日最佳。",modern:"宜：收帳、討債、回籠資金、盤點歸倉。"},
+    "開":{tag:"黃道",poem:"馬到成功，旗開得勝，大吉大利，百無禁忌。",modern:"宜：開業、入伙、丈量、交易求財、百事大吉。"},
+    "閉":{tag:"黑道",poem:"閉門不出，閉塞不通，萬物歸倉，只宜靜養。",modern:"宜：靜養、休整、收斂。忌：任何重要大事。"}
+  };
 
-  // ==================== 3. 自動分析與特別提示 ====================
-  const ND = { 0: "N", 1: "NE", 2: "NE", 3: "E", 4: "SE", 5: "SE", 6: "S", 7: "SW", 8: "SW", 9: "W", 10: "NW", 11: "NW" };
-  const OPP = { N: "S", S: "N", E: "W", W: "E", NE: "SW", SW: "NE", SE: "NW", NW: "SE" };
-  function sanSha(b) { const g = b % 4; return g === 2 ? ["N"] : g === 3 ? ["W"] : g === 0 ? ["S"] : ["E"]; }
-
-  const PAIR = [
-    [[2, 5], "二五交加", "主疾病、破財，凶", "hi"],
-    [[2, 3], "鬥牛煞", "主官非口舌、是非", "hi"],
-    [[3, 7], "穿心煞", "主盜賊、破耗", "hi"],
-    [[7, 9], "火災", "主火險、血光，留意用火用電", "hi"],
-    [[3, 5], "三五相逢", "慎防意外、情緒起伏", "mid"],
-    [[5, 7], "五七相疊", "易生口舌與損耗", "mid"],
-    [[1, 4], "一四同宮", "利文書、考試、桃花", "ok"],
-    [[1, 6], "一六共宗", "利財運、貴人", "ok"],
-    [[6, 8], "六八武曲左輔", "利偏財、事業", "ok"],
-    [[8, 9], "八九相會", "喜慶、貴人", "ok"],
-    [[4, 9], "四九", "利文創、才藝", "ok"],
-    [[1, 8], "一八", "利置業、穩財", "ok"]
+  const PURPOSES = [
+    { id:"open",     label:"開業",   officers:["建","滿","開","成"] },
+    { id:"movein",   label:"入伙",   officers:["成","滿","開","定"] },
+    { id:"wedding",  label:"結婚",   officers:["成","滿","建"] },
+    { id:"engage",   label:"訂婚",   officers:["定"] },
+    { id:"doctor",   label:"睇醫生", officers:["除","破","成"] },
+    { id:"contract", label:"立契約", officers:["建","成","滿","執"] }
   ];
 
-  // 13 格時辰定義
+  // 完整 12 月建 × 12 建除 = 144 條《董公擇日》評語表
+  const DONGGONG_TABLE = {
+    "寅": {
+      "建":{lv:"不宜",text:"正月建寅日：太歲月建同宮，忌修造動土、開倉安葬，僅宜上任、出行、謀事起步。"},
+      "除":{lv:"次吉",text:"正月除卯日：天德合氣，宜除舊布新、療病、祈福、嫁娶、出行，小事皆吉。"},
+      "滿":{lv:"大吉",text:"正月滿辰日：天富天賊同見，惟利修倉、開張、納財、嫁娶；若逢甲辰、戊辰煞入中宮則忌動土。"},
+      "平":{lv:"次吉",text:"正月平巳日：平穩安順，宜修造、出行、商議談判、嫁娶，忌開渠穿井。"},
+      "定":{lv:"大吉",text:"正月定午日：黃羅紫檀、三合吉星臨門，造作、嫁娶、入宅、開市、安葬皆大吉，主進財添丁。"},
+      "執":{lv:"平",  text:"正月執未日：朱雀勾絞同宮，宜捕捉、立契、祭祀；動土婚嫁平平，逢乙未煞入中宮忌用。"},
+      "破":{lv:"大凶",text:"正月破申日：月破大耗，紅白喜事、開張入宅十用九凶，僅宜拆卸、破屋、療病。"},
+      "危":{lv:"次吉",text:"正月危酉日：雖名危日，正月得之宜安床、納財、立契，忌登高涉險及安葬。"},
+      "成":{lv:"大吉",text:"正月成戌日：三合天喜臨宮，開市、嫁娶、入伙、修造、立契皆大吉；惟丙戌、戊戌、庚戌、壬戌忌動土。"},
+      "收":{lv:"不宜",text:"正月收亥日：六合雖見，煞氣漸聚，僅宜收帳、納財、歸倉，不宜開張婚嫁。"},
+      "開":{lv:"大吉",text:"正月開子日：生氣滿堂，百事亨通，開業、入伙、嫁娶、出行、求財皆大吉。"},
+      "閉":{lv:"大凶",text:"正月閉丑日：氣塞不通，諸事不宜，僅宜築堤、填補、靜養，忌開市嫁娶。"}
+    },
+    "卯": {
+      "建":{lv:"不宜",text:"二月建卯日：月建當令，氣旺而衝，忌動土、安葬、開倉，僅宜上任、拜謁。"},
+      "除":{lv:"次吉",text:"二月除辰日：宜掃舍、療病、祈福、解除；若逢甲辰、戊辰煞入中宮則忌大用。"},
+      "滿":{lv:"次吉",text:"二月滿巳日：宜開市、納財、修倉、立契，主財源充盈，忌安葬。"},
+      "平":{lv:"不宜",text:"二月平午日：雖主平常，二月午日犯小耗，僅宜日常商談，大事慎用。"},
+      "定":{lv:"大吉",text:"二月定未日：三合吉星拱照，宜訂婚、嫁娶、入伙、修造、上任；逢乙未忌動土。"},
+      "執":{lv:"平",  text:"二月執申日：宜立契、捕捉、執行決策，婚嫁動土平平，忌遠行。"},
+      "破":{lv:"大凶",text:"二月破酉日：月破大耗沖月建，百事大忌，僅宜療病、拆卸破舊。"},
+      "危":{lv:"次吉",text:"二月危戌日：六合臨宮，宜安床、修造小事；忌登高涉險，逢戌日煞入中宮忌動土。"},
+      "成":{lv:"大吉",text:"二月成亥日：三合貴人臨門，百事皆吉，尤宜開業、嫁娶、入伙、立契、求財。"},
+      "收":{lv:"不宜",text:"二月收子日：子卯相刑，僅宜收帳討債、盤點歸倉，婚嫁開業不宜。"},
+      "開":{lv:"大吉",text:"二月開丑日：吉星高照，宜開業、入伙、出行、求財、丈量，主財丁兩旺。"},
+      "閉":{lv:"大凶",text:"二月閉寅日：閉塞不通，大事皆忌，只宜靜養收斂。"}
+    },
+    "辰": {
+      "建":{lv:"不宜",text:"三月建辰日：土旺月建，忌動土修造、開張婚嫁，逢甲辰戊辰煞入中宮更凶。"},
+      "除":{lv:"次吉",text:"三月除巳日：宜除舊迎新、睇醫生、祈福、沐浴，百事漸順。"},
+      "滿":{lv:"大吉",text:"三月滿午日：生氣盎然，宜開業、入伙、嫁娶、簽約納財，收穫滿滿。"},
+      "平":{lv:"平",  text:"三月平未日：平穩之象，宜談判協商、日常事務，逢乙未忌動土。"},
+      "定":{lv:"大吉",text:"三月定申日：三合吉神護佑，宜訂婚、入伙、修造、升職、立契，根基穩固。"},
+      "執":{lv:"次吉",text:"三月執酉日：六合吉日，宜立契、簽約、捕捉、執行要務，小事皆吉。"},
+      "破":{lv:"大凶",text:"三月破戌日：辰戌相沖月破，紅白喜事大凶，僅宜療病、拆卸。"},
+      "危":{lv:"平",  text:"三月危亥日：宜安床、靜守，忌涉水登山及婚嫁開業。"},
+      "成":{lv:"大吉",text:"三月成子日：三合大吉，天皇地皇臨照，開業、結婚、入伙、立契皆大吉。"},
+      "收":{lv:"不宜",text:"三月收丑日：煞集中宮，僅宜收帳要債、歸倉，忌開市嫁娶。"},
+      "開":{lv:"大吉",text:"三月開寅日：青龍生氣，開業、入伙、出行、求財百無禁忌，大吉大利。"},
+      "閉":{lv:"大凶",text:"三月閉卯日：氣場閉塞，諸事不宜，只宜靜養修心。"}
+    },
+    "巳": {
+      "建":{lv:"不宜",text:"四月建巳日：月建火旺，忌動土、安葬、開倉，僅宜上任、起步謀劃。"},
+      "除":{lv:"次吉",text:"四月除午日：宜療病、祈福、大掃除、解除晦氣，諸事順暢。"},
+      "滿":{lv:"次吉",text:"四月滿未日：宜修倉、開市、納財、嫁娶；逢乙未煞入中宮則忌動土。"},
+      "平":{lv:"次吉",text:"四月平申日：六合相生，宜談判、簽約、出行，平順無礙。"},
+      "定":{lv:"大吉",text:"四月定酉日：三合吉星臨門，宜訂婚、入伙、嫁娶、開業、立契，主長久安泰。"},
+      "執":{lv:"平",  text:"四月執戌日：宜立契、執行、捕捉；逢丙戌戊戌庚戌壬戌煞入中宮忌動土。"},
+      "破":{lv:"大凶",text:"四月破亥日：巳亥相沖月破，紅白喜事十用九凶，僅宜療病、拆卸。"},
+      "危":{lv:"平",  text:"四月危子日：宜安床，忌游泳、登山等危險活動，大事慎用。"},
+      "成":{lv:"大吉",text:"四月成丑日：三合貴人，開業、結婚、入伙、求財、安葬皆大吉。"},
+      "收":{lv:"不宜",text:"四月收寅日：寅巳相刑，僅宜收帳討債、歸倉，大事忌用。"},
+      "開":{lv:"大吉",text:"四月開卯日：木火通明，開業、入伙、出行、交易求財大吉大利。"},
+      "閉":{lv:"大凶",text:"四月閉辰日：閉塞不通，百事不宜，僅宜靜養。"}
+    },
+    "午": {
+      "建":{lv:"不宜",text:"五月建午日：午午自刑兼月建，忌動土修造、婚嫁開張，僅宜日常起步。"},
+      "除":{lv:"次吉",text:"五月除未日：六合解厄，宜睇醫生、祈福、除舊迎新；逢乙未忌動土。"},
+      "滿":{lv:"大吉",text:"五月滿申日：財星照臨，宜開業、納財、簽大單、修倉、立契。"},
+      "平":{lv:"平",  text:"五月平酉日：平平常常，宜談判、日常事務，無大吉亦無大凶。"},
+      "定":{lv:"大吉",text:"五月定戌日：三合吉日，宜訂婚、入伙、升職、冠帶；逢煞入中宮干支忌動土。"},
+      "執":{lv:"平",  text:"五月執亥日：宜捕捉、立契、執行決策，婚嫁動土不宜。"},
+      "破":{lv:"大凶",text:"五月破子日：子午正沖月破，紅白喜事大凶，僅宜療病、拆卸。"},
+      "危":{lv:"不宜",text:"五月危丑日：丑午相害，僅宜安床，忌危險活動及大事。"},
+      "成":{lv:"大吉",text:"五月成寅日：三合大吉，貴人接引，結婚、開業、入伙、立契皆吉。"},
+      "收":{lv:"不宜",text:"五月收卯日：僅宜收帳要債、回籠資金，不宜開張婚嫁。"},
+      "開":{lv:"大吉",text:"五月開辰日：開通興盛，宜開業、入伙、求財；逢甲辰戊辰忌動土。"},
+      "閉":{lv:"大凶",text:"五月閉巳日：閉門不出，諸事不利，只宜靜養。"}
+    },
+    "未": {
+      "建":{lv:"不宜",text:"六月建未日：月建土旺，忌動土開張、嫁娶，逢乙未更忌。"},
+      "除":{lv:"次吉",text:"六月除申日：宜療病、祈福、沐浴、掃舍，除舊迎新大吉。"},
+      "滿":{lv:"大吉",text:"六月滿酉日：土金相生，宜開業、納財、修倉、簽約、結婚。"},
+      "平":{lv:"平",  text:"六月平戌日：丑未戌三刑微見，僅宜平常事務與談判，忌動土。"},
+      "定":{lv:"大吉",text:"六月定亥日：三合大吉，宜訂婚、入伙、嫁娶、上任、立契，根基牢固。"},
+      "執":{lv:"不宜",text:"六月執子日：子未相害，僅宜執行日常事務，大事慎用。"},
+      "破":{lv:"大凶",text:"六月破丑日：丑未相沖月破，紅白喜事十用九凶，僅宜療病拆卸。"},
+      "危":{lv:"次吉",text:"六月危寅日：宜安床、小事謀劃，切忌登山涉水。"},
+      "成":{lv:"大吉",text:"六月成卯日：三合貴人，吉星高照，結婚、開業、入伙、求財皆大吉。"},
+      "收":{lv:"不宜",text:"六月收辰日：僅宜收帳討債、歸倉，忌開張嫁娶。"},
+      "開":{lv:"大吉",text:"六月開巳日：興盛通達，開業、入伙、出行、立契大吉大利。"},
+      "閉":{lv:"大凶",text:"六月閉午日：雖逢六合，閉日氣塞，大事不宜，只宜靜養。"}
+    },
+    "申": {
+      "建":{lv:"不宜",text:"七月建申日：月建金旺，忌動土安葬，僅宜上任、開業起步。"},
+      "除":{lv:"次吉",text:"七月除酉日：宜睇醫生、療病、除舊迎新、祈福，藥到病除。"},
+      "滿":{lv:"次吉",text:"七月滿戌日：宜修倉、納財、開市；逢戌日煞入中宮干支忌動土。"},
+      "平":{lv:"平",  text:"七月平亥日：申亥相害微見，僅宜平常事務與溫和談判。"},
+      "定":{lv:"大吉",text:"七月定子日：三合大吉，宜訂婚、入伙、嫁娶、升職、立契。"},
+      "執":{lv:"次吉",text:"七月執丑日：宜立契、執行、捕捉；逢丁丑癸丑忌動土。"},
+      "破":{lv:"大凶",text:"七月破寅日：寅申正沖月破，大事大忌，僅宜療病、拆卸。"},
+      "危":{lv:"平",  text:"七月危卯日：宜安床，忌危險運動及婚嫁開業。"},
+      "成":{lv:"大吉",text:"七月成辰日：三合吉星，百事大吉；逢甲辰戊辰忌動土，餘事皆利。"},
+      "收":{lv:"不宜",text:"七月收巳日：雖合而刑，僅宜收帳要債、回籠資金。"},
+      "開":{lv:"大吉",text:"七月開午日：馬到成功，開業、入伙、求財、出行皆大吉。"},
+      "閉":{lv:"大凶",text:"七月閉未日：氣場閉塞，百事不宜，只宜靜養。"}
+    },
+    "酉": {
+      "建":{lv:"不宜",text:"八月建酉日：酉酉自刑兼月建，忌動土、安葬、婚嫁，宜起步規劃。"},
+      "除":{lv:"次吉",text:"八月除戌日：宜療病、祈福、大掃除；逢煞入中宮干支忌動土。"},
+      "滿":{lv:"大吉",text:"八月滿亥日：金水相生，宜開業、納財、簽大單、結婚、入伙。"},
+      "平":{lv:"平",  text:"八月平子日：平穩平常，宜談判協商、日常事務。"},
+      "定":{lv:"大吉",text:"八月定丑日：三合吉星，宜訂婚、入伙、嫁娶、升職；逢丁丑癸丑忌動土。"},
+      "執":{lv:"次吉",text:"八月執寅日：宜立契、把握時機執行、捕捉，小事皆順。"},
+      "破":{lv:"大凶",text:"八月破卯日：卯酉正沖月破，紅白喜事十用九凶，僅宜療病拆卸。"},
+      "危":{lv:"次吉",text:"八月危辰日：六合臨宮，宜安床；忌登山涉險，逢甲辰戊辰忌動土。"},
+      "成":{lv:"大吉",text:"八月成巳日：三合大吉，貴人相助，結婚、開業、入伙、立契皆吉。"},
+      "收":{lv:"不宜",text:"八月收午日：煞集中宮，僅宜收帳討債、盤點歸倉。"},
+      "開":{lv:"大吉",text:"八月開未日：旗開得勝，開業、入伙、求財大吉；逢乙未忌動土。"},
+      "閉":{lv:"大凶",text:"八月閉申日：閉塞不通，大事皆忌，只宜靜養。"}
+    },
+    "戌": {
+      "建":{lv:"不宜",text:"九月建戌日：月建土旺，忌動土修造、婚嫁，逢煞入中宮更忌。"},
+      "除":{lv:"次吉",text:"九月除亥日：宜除舊迎新、睇醫生、拜神祈福、沐浴洗禮。"},
+      "滿":{lv:"大吉",text:"九月滿子日：財星豐盈，宜開業、入伙、簽大單、修倉儲物。"},
+      "平":{lv:"平",  text:"九月平丑日：丑戌相刑微見，僅宜日常事務與溫和商議。"},
+      "定":{lv:"大吉",text:"九月定寅日：三合大吉，定如泰山，宜訂婚、入伙、升職、冠帶。"},
+      "執":{lv:"次吉",text:"九月執卯日：六合相照，宜立契、執行、捕捉，事半功倍。"},
+      "破":{lv:"大凶",text:"九月破辰日：辰戌相沖月破，紅白喜事大凶，僅宜療病、拆卸。"},
+      "危":{lv:"平",  text:"九月危巳日：宜安床，忌登高涉險，大事慎用。"},
+      "成":{lv:"大吉",text:"九月成午日：三合大吉，金玉滿堂，結婚、開業、入伙、立契皆大吉。"},
+      "收":{lv:"不宜",text:"九月收未日：僅宜收帳要債、回籠資金，忌開張婚嫁。"},
+      "開":{lv:"大吉",text:"九月開申日：興盛通達，開業、入伙、丈量、求財皆大吉。"},
+      "閉":{lv:"大凶",text:"九月閉酉日：酉戌相害兼閉日，百事不宜，只宜靜養。"}
+    },
+    "亥": {
+      "建":{lv:"不宜",text:"十月建亥日：亥亥自刑兼月建，忌動土安葬、婚嫁，僅宜謀劃起步。"},
+      "除":{lv:"次吉",text:"十月除子日：宜療病、祈福、大掃除、除舊迎新，順心如意。"},
+      "滿":{lv:"大吉",text:"十月滿丑日：宜修倉、開市、納財、結婚；逢丁丑癸丑忌動土。"},
+      "平":{lv:"次吉",text:"十月平寅日：六合相生，平穩和順，宜談判、簽約、日常事務。"},
+      "定":{lv:"大吉",text:"十月定卯日：三合大吉，宜訂婚、入伙、升職、嫁娶，根基穩固。"},
+      "執":{lv:"平",  text:"十月執辰日：宜立契、捕捉、執行；逢甲辰戊辰忌動土。"},
+      "破":{lv:"大凶",text:"十月破巳日：巳亥正沖月破，紅白喜事十用九凶，僅宜療病拆卸。"},
+      "危":{lv:"平",  text:"十月危午日：宜安床（高枕無憂），忌登山游泳等危險活動。"},
+      "成":{lv:"大吉",text:"十月成未日：三合吉星，開業、結婚、入伙、求財皆吉；逢乙未忌動土。"},
+      "收":{lv:"不宜",text:"十月收申日：申亥相害，僅宜收帳討債、歸倉，大事忌用。"},
+      "開":{lv:"大吉",text:"十月開酉日：金水相涵，開業、入伙、求財、出行大吉大利。"},
+      "閉":{lv:"大凶",text:"十月閉戌日：閉塞不通，大事不宜，只宜靜養。"}
+    },
+    "子": {
+      "建":{lv:"不宜",text:"十一月建子日：月建水旺，忌動土、開倉、婚嫁，僅宜起步上任。"},
+      "除":{lv:"次吉",text:"十一月除丑日：六合解厄，宜睇醫生、祈福、除舊迎新；逢丁丑癸丑忌動土。"},
+      "滿":{lv:"大吉",text:"十一月滿寅日：水木相生，宜開業、入伙、結婚、簽大單、修倉。"},
+      "平":{lv:"平",  text:"十一月平卯日：子卯微刑，僅宜平常事務，大事慎用。"},
+      "定":{lv:"大吉",text:"十一月定辰日：三合大吉，宜訂婚、入伙、升職；逢甲辰戊辰忌動土。"},
+      "執":{lv:"平",  text:"十一月執巳日：宜立契、捕捉、把握時機執行，婚嫁動土平平。"},
+      "破":{lv:"大凶",text:"十一月破午日：子午正沖月破，百事大忌，僅宜療病、拆卸。"},
+      "危":{lv:"不宜",text:"十一月危未日：子未相害，僅宜安床，忌危險活動及大事。"},
+      "成":{lv:"大吉",text:"十一月成申日：三合貴人，吉星高照，結婚、開業、入伙、立契皆大吉。"},
+      "收":{lv:"不宜",text:"十一月收酉日：僅宜收帳要債、回籠資金，忌開張婚嫁。"},
+      "開":{lv:"大吉",text:"十一月開戌日：旗開得勝，開業、入伙皆吉；逢煞入中宮干支忌動土。"},
+      "閉":{lv:"大凶",text:"十一月閉亥日：閉門不出，氣塞不通，只宜靜養。"}
+    },
+    "丑": {
+      "建":{lv:"不宜",text:"十二月建丑日：歲末月建，忌動土修造、婚嫁，宜總結規劃。"},
+      "除":{lv:"次吉",text:"十二月除寅日：歲末除舊迎新最宜，睇醫生、大掃除、祈福皆吉。"},
+      "滿":{lv:"大吉",text:"十二月滿卯日：宜修倉、納財、開業、結婚、簽約，滿載而歸。"},
+      "平":{lv:"平",  text:"十二月平辰日：平穩平常，宜談判、日常事務；逢甲辰戊辰忌動土。"},
+      "定":{lv:"大吉",text:"十二月定巳日：三合大吉，宜訂婚、入伙、升職、嫁娶，安定團結。"},
+      "執":{lv:"不宜",text:"十二月執午日：丑午相害，僅宜日常執行，大事慎用。"},
+      "破":{lv:"大凶",text:"十二月破未日：丑未正沖月破，紅白喜事十用九凶，僅宜療病拆卸。"},
+      "危":{lv:"次吉",text:"十二月危申日：宜安床，忌登山涉水等危險活動。"},
+      "成":{lv:"大吉",text:"十二月成酉日：三合大吉，金玉滿堂，結婚、開業、入伙、立契皆大吉。"},
+      "收":{lv:"不宜",text:"十二月收戌日：丑戌相刑，僅宜收帳討債、年終回籠，忌開張婚嫁。"},
+      "開":{lv:"大吉",text:"十二月開亥日：開泰迎新，開業、入伙、出行、求財皆大吉大利。"},
+      "閉":{lv:"大凶",text:"十二月閉子日：雖逢六合，閉日氣塞，萬物歸倉，只宜靜養。"}
+    }
+  };
+
+  const SIJUE_TERMS = new Set(["立春","立夏","立秋","立冬"]);
+  const SILI_TERMS = new Set(["春分","夏至","秋分","冬至"]);
+  const LIUXIONG_SET = new Set(["壬寅","壬午","庚午","甲寅","乙卯","己卯"]);
+  const SHARUZHONGGONG_SET = new Set(["甲辰","戊辰","乙未","丙戌","戊戌","庚戌","壬戌","丁丑","癸丑"]);
+  const CLASH_MAP = { "子":"午","午":"子","丑":"未","未":"丑","寅":"申","申":"寅","卯":"酉","酉":"卯","辰":"戌","戌":"辰","巳":"亥","亥":"巳" };
+  const BASE_2026_JDN = jdn(2026, 1, 1);
+
+  function getMonthSanSha(mbChar) {
+    if ("寅午戌".includes(mbChar)) return "北方（亥、子、丑方）";
+    if ("申子辰".includes(mbChar)) return "南方（巳、午、未方）";
+    if ("亥卯未".includes(mbChar)) return "西方（申、酉、戌方）";
+    return "東方（寅、卯、辰方）";
+  }
+
+  function isSiFei(mbChar, dg) {
+    if ("寅卯辰".includes(mbChar)) return dg === "庚申" || dg === "辛酉";
+    if ("巳午未".includes(mbChar)) return dg === "壬子" || dg === "癸亥";
+    if ("申酉戌".includes(mbChar)) return dg === "甲寅" || dg === "乙卯";
+    return dg === "丙午" || dg === "丁巳";
+  }
+
+  function isTianShe(mbChar, dg) {
+    if ("寅卯辰".includes(mbChar)) return dg === "戊寅";
+    if ("巳午未".includes(mbChar)) return dg === "甲午";
+    if ("申酉戌".includes(mbChar)) return dg === "戊申";
+    return dg === "甲子";
+  }
+
+  function dgBadgeCls(lv) {
+    if (lv === "大吉") return "dg-best";
+    if (lv === "次吉") return "dg-good";
+    if (lv === "平")   return "dg-mid";
+    if (lv === "不宜") return "dg-avoid";
+    return "dg-bad";
+  }
+
+  function getAlmanacDayInfo(r, y, m, d, tz) {
+    const mbChar = ZHI[r.mb];
+    const dbChar = ZHI[r.db];
+    const ybChar = ZHI[r.yb];
+    const officer = OFFICERS[mod(r.db - r.mb, 12)];
+    const starFull = STARS_28[mod(21 + (r.J - BASE_2026_JDN), 28)];
+    const starShort = starFull.charAt(0);
+    const starMeta = STAR_INFO[starShort] || { lucky: "平", desc: "" };
+    const dg = (DONGGONG_TABLE[mbChar] && DONGGONG_TABLE[mbChar][officer]) || { lv: "平", text: "" };
+    const lunar = getLunarInfo(y, m, d);
+
+    const todayTerm = getTermOnDate(y, m, d, tz);
+    const nextDt = new Date(Date.UTC(y, m - 1, d + 1));
+    const nextTerm = getTermOnDate(nextDt.getUTCFullYear(), nextDt.getUTCMonth() + 1, nextDt.getUTCDate(), tz);
+
+    let isSiJue = false, siJueReason = "";
+    if (todayTerm && SIJUE_TERMS.has(todayTerm.name)) { isSiJue = true; siJueReason = `${todayTerm.name}當日`; }
+    else if (nextTerm && SIJUE_TERMS.has(nextTerm.name)) { isSiJue = true; siJueReason = `${nextTerm.name}前一日`; }
+
+    let isSiLi = false, siLiReason = "";
+    if (todayTerm && SILI_TERMS.has(todayTerm.name)) { isSiLi = true; siLiReason = `${todayTerm.name}當日`; }
+    else if (nextTerm && SILI_TERMS.has(nextTerm.name)) { isSiLi = true; siLiReason = `${nextTerm.name}前一日`; }
+
+    const isLiuXiong = LIUXIONG_SET.has(r.dg);
+    const isSuiPo = CLASH_MAP[ybChar] === dbChar;
+    const isSiFeiDay = isSiFei(mbChar, r.dg);
+    const isShaZG = SHARUZHONGGONG_SET.has(r.dg);
+    const isTianSheDay = isTianShe(mbChar, r.dg);
+
+    const qmReasons = [];
+    if (mbChar === "辰") qmReasons.push("清明辰月");
+    if (lunar.lunarMonth === 3) qmReasons.push(lunar.isLeap ? "農曆閏三月" : "農曆三月");
+    if (m === 4) qmReasons.push("西曆4月");
+    const isQingming = qmReasons.length > 0;
+    const isLunarJuly = lunar.lunarMonth === 7;
+
+    return {
+      mbChar, dbChar, ybChar, officer, offInfo: OFFICER_DETAILS[officer],
+      starFull, starShort, starMeta, dg, lunar,
+      todayTerm, nextTerm,
+      isSiJue, siJueReason, isSiLi, siLiReason,
+      isLiuXiong, isSuiPo, isSiFeiDay, isShaZG, isTianSheDay,
+      hasMajorTaboo: isSiJue || isSiLi || isLiuXiong,
+      isQingming, qmReasons, isLunarJuly,
+      lunarJulyLabel: isLunarJuly ? (lunar.isLeap ? "農曆閏七月" : "農曆七月") : "",
+      hasSpecialMonth: isQingming || isLunarJuly,
+      sanSha: getMonthSanSha(mbChar),
+      clashBranch: CLASH_MAP[dbChar],
+      clashZodiac: ZODIACS[ZHI.indexOf(CLASH_MAP[dbChar])]
+    };
+  }
+
+  // ==================== 5. 自動風水分析 ====================
+  const ND = { 0:"N",1:"NE",2:"NE",3:"E",4:"SE",5:"SE",6:"S",7:"SW",8:"SW",9:"W",10:"NW",11:"NW" };
+  const OPP = { N:"S",S:"N",E:"W",W:"E",NE:"SW",SW:"NE",SE:"NW",NW:"SE" };
+  function sanShaYear(b) { const g = b % 4; return g === 2 ? ["N"] : g === 3 ? ["W"] : g === 0 ? ["S"] : ["E"]; }
+
+  const PAIR = [
+    [[2,5],"二五交加","主疾病、破財，凶","hi"],
+    [[2,3],"鬥牛煞","主官非口舌、是非","hi"],
+    [[3,7],"穿心煞","主盜賊、破耗","hi"],
+    [[7,9],"火災","主火險、血光，留意用火用電","hi"],
+    [[3,5],"三五相逢","慎防意外、情緒起伏","mid"],
+    [[5,7],"五七相疊","易生口舌與損耗","mid"],
+    [[1,4],"一四同宮","利文書、考試、桃花","ok"],
+    [[1,6],"一六共宗","利財運、貴人","ok"],
+    [[6,8],"六八武曲左輔","利偏財、事業","ok"],
+    [[8,9],"八九相會","喜慶、貴人","ok"],
+    [[4,9],"四九","利文創、才藝","ok"],
+    [[1,8],"一八","利置業、穩財","ok"]
+  ];
+
   const HOUR_SLOTS = [
-    { key: "early-zi", tag: "早子", range: "0-1",   b: 0,  setH: 0,  setMi: 30, isLateZi: false },
-    { key: "chou",     tag: "",     range: "1-3",   b: 1,  setH: 2,  setMi: 0,  isLateZi: false },
-    { key: "yin",      tag: "",     range: "3-5",   b: 2,  setH: 4,  setMi: 0,  isLateZi: false },
-    { key: "mao",      tag: "",     range: "5-7",   b: 3,  setH: 6,  setMi: 0,  isLateZi: false },
-    { key: "chen",     tag: "",     range: "7-9",   b: 4,  setH: 8,  setMi: 0,  isLateZi: false },
-    { key: "si",       tag: "",     range: "9-11",  b: 5,  setH: 10, setMi: 0,  isLateZi: false },
-    { key: "wu",       tag: "",     range: "11-13", b: 6,  setH: 12, setMi: 0,  isLateZi: false },
-    { key: "wei",      tag: "",     range: "13-15", b: 7,  setH: 14, setMi: 0,  isLateZi: false },
-    { key: "shen",     tag: "",     range: "15-17", b: 8,  setH: 16, setMi: 0,  isLateZi: false },
-    { key: "you",      tag: "",     range: "17-19", b: 9,  setH: 18, setMi: 0,  isLateZi: false },
-    { key: "xu",       tag: "",     range: "19-21", b: 10, setH: 20, setMi: 0,  isLateZi: false },
-    { key: "hai",      tag: "",     range: "21-23", b: 11, setH: 22, setMi: 0,  isLateZi: false },
-    { key: "late-zi",  tag: "晚子", range: "23-24", b: 0,  setH: 23, setMi: 30, isLateZi: true  }
+    { key:"early-zi", tag:"早子", range:"0-1",   b:0,  setH:0,  setMi:30, isLateZi:false },
+    { key:"chou",     tag:"",     range:"1-3",   b:1,  setH:2,  setMi:0,  isLateZi:false },
+    { key:"yin",      tag:"",     range:"3-5",   b:2,  setH:4,  setMi:0,  isLateZi:false },
+    { key:"mao",      tag:"",     range:"5-7",   b:3,  setH:6,  setMi:0,  isLateZi:false },
+    { key:"chen",     tag:"",     range:"7-9",   b:4,  setH:8,  setMi:0,  isLateZi:false },
+    { key:"si",       tag:"",     range:"9-11",  b:5,  setH:10, setMi:0,  isLateZi:false },
+    { key:"wu",       tag:"",     range:"11-13", b:6,  setH:12, setMi:0,  isLateZi:false },
+    { key:"wei",      tag:"",     range:"13-15", b:7,  setH:14, setMi:0,  isLateZi:false },
+    { key:"shen",     tag:"",     range:"15-17", b:8,  setH:16, setMi:0,  isLateZi:false },
+    { key:"you",      tag:"",     range:"17-19", b:9,  setH:18, setMi:0,  isLateZi:false },
+    { key:"xu",       tag:"",     range:"19-21", b:10, setH:20, setMi:0,  isLateZi:false },
+    { key:"hai",      tag:"",     range:"21-23", b:11, setH:22, setMi:0,  isLateZi:false },
+    { key:"late-zi",  tag:"晚子", range:"23-24", b:0,  setH:23, setMi:30, isLateZi:true  }
   ];
 
   function getSlotInfo(baseJ, tz, late, slot) {
-    if (slot.isLateZi) {
-      return late ? calcHourByStep(baseJ + 1, tz, 0) : calcHourByStep(baseJ, tz, 12);
-    }
+    if (slot.isLateZi) return late ? calcHourByStep(baseJ + 1, tz, 0) : calcHourByStep(baseJ, tz, 12);
     return calcHourByStep(baseJ, tz, slot.b);
   }
 
   function analyze(r) {
     const A = [];
-    // cats: "alert" (凶煞警示), "good" (吉方吉時), "term" (節氣氣場)
     const add = (t, cats, badge, x) => A.push({ t, cats, badge, x });
     const ch = r.charts;
     const pos = (c, n) => DIRS.find(d => c[d] === n);
     const sb = r.yb, ty = ND[sb];
 
-    add("hi", ["alert"], "流年煞", `流年 ${r.yg}年：太歲在${DN[ty]}，歲破在${DN[OPP[ty]]}，三煞在${DN[sanSha(sb)[0]]}。三煞方宜靜不宜動土、大修。`);
+    add("hi", ["alert"], "流年煞", `流年 ${r.yg}年：太歲在${DN[ty]}，歲破在${DN[OPP[ty]]}，三煞在${DN[sanShaYear(sb)[0]]}。三煞方宜靜不宜動土、大修。`);
     add("hi", ["alert"], "流年五二", `流年五黃在${DN[pos(ch.y, 5)]}、二黑在${DN[pos(ch.y, 2)]}：年內宜靜、避免動土，可用金屬物化解。`);
     add("mid", ["alert"], "流月五二", `流月 ${r.mg}月：五黃在${DN[pos(ch.m, 5)]}、二黑在${DN[pos(ch.m, 2)]}。`);
     add("info", ["term"], "流日盤", `今日 ${r.dg}日（${r.di_.yang ? "陽遁順飛" : "陰遁逆飛"}），日盤中宮 ${r.di_.c}；五黃在${DN[pos(ch.d, 5)]}、二黑在${DN[pos(ch.d, 2)]}。`);
@@ -1426,11 +2167,8 @@
       PAIR.forEach(([[a, b], nm, ds2, lv]) => {
         const longTerm = lt.includes(a) && lt.includes(b);
         const now = set.includes(a) && set.includes(b);
-        if (longTerm) {
-          add(lv, lv === "ok" ? ["good"] : ["alert"], nm, `${DN[d]}：${nm}（運年月）— ${ds2}。`);
-        } else if (now && lv === "hi") {
-          add("mid", ["alert"], nm, `${DN[d]}：${nm}（含日／時）— ${ds2}。屬短期影響。`);
-        }
+        if (longTerm) add(lv, lv === "ok" ? ["good"] : ["alert"], nm, `${DN[d]}：${nm}（運年月）— ${ds2}。`);
+        else if (now && lv === "hi") add("mid", ["alert"], nm, `${DN[d]}：${nm}（含日／時）— ${ds2}。屬短期影響。`);
       });
     });
 
@@ -1439,57 +2177,44 @@
       const d = new Date(msOf(jd) + r.tz * 3600e3);
       return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
     };
-    const nxt = T.t[r.k + 1];
-    const hrs = (nxt - r.jd) * 24;
-    if (hrs > 0 && hrs < 72) {
-      add("mid", ["term"], "節氣交接", `${TN[r.k + 1]}將於 ${fmt(nxt)}（約 ${Math.round(hrs)} 小時後）交接，月盤${r.k + 1 >= 12 ? "及年盤" : ""}即將轉換。`);
-    }
+    const nxt = T.t[r.k + 1], hrs = (nxt - r.jd) * 24;
+    if (hrs > 0 && hrs < 72) add("mid", ["term"], "節氣交接", `${TN[r.k + 1]}將於 ${fmt(nxt)}（約 ${Math.round(hrs)} 小時後）交接，月盤${r.k + 1 >= 12 ? "及年盤" : ""}即將轉換。`);
     const prev = (r.jd - T.t[r.k]) * 24;
-    if (prev >= 0 && prev < 48) {
-      add("mid", ["term"], "剛過節氣", `剛過${TN[r.k]}（${fmt(T.t[r.k])}），月盤已換，舊月氣場仍有餘波。`);
-    }
+    if (prev >= 0 && prev < 48) add("mid", ["term"], "剛過節氣", `剛過${TN[r.k]}（${fmt(T.t[r.k])}），月盤已換，舊月氣場仍有餘波。`);
     [[T.ws, "冬至（轉陽遁）"], [T.ss, "夏至（轉陰遁）"]].forEach(([j, n]) => {
       const dd = j - r.jd;
-      if (Math.abs(dd) < 3) {
-        add("info", ["term"], "二至換遁", `特別日子：${n}於 ${fmt(j)} ${dd > 0 ? "即將" : "剛"}交接，日盤飛星方向轉換期，宜靜心、少做大決定。`);
-      }
+      if (Math.abs(dd) < 3) add("info", ["term"], "二至換遁", `特別日子：${n}於 ${fmt(j)} ${dd > 0 ? "即將" : "剛"}交接，日盤飛星方向轉換期，宜靜心。`);
     });
-    if (r.di === 0 || r.di === 30 || r.di === 36 || r.di === 6) {
-      add("info", ["term"], "符頭日", `今日為符頭日（${r.dg}），為日盤起局之始，氣場轉換。`);
-    }
+    if (r.di === 0 || r.di === 30 || r.di === 36 || r.di === 6) add("info", ["term"], "符頭日", `今日為符頭日（${r.dg}），為日盤起局之始，氣場轉換。`);
 
-    // 13 時段吉凶統計（含早子與晚子）
     const goodSlots = [], badSlots = [];
     HOUR_SLOTS.forEach(slot => {
       const info = getSlotInfo(r.baseJ, r.tz, r.late, slot);
       const name = slot.tag ? `${slot.tag}(${info.hg})` : `${info.hg}時`;
-      if ([1, 4, 6, 8, 9].includes(info.hc)) goodSlots.push(name);
-      else badSlots.push(name);
+      if ([1,4,6,8,9].includes(info.hc)) goodSlots.push(name); else badSlots.push(name);
     });
-    add("ok", ["good"], "吉星時辰", `當日吉星入中（中宮 1/4/6/8/9）：${goodSlots.join("、") || "無"}。`);
-    add("mid", ["alert"], "慎用時辰", `當日中宮為 2/3/5/7 的時段，宜避免重要決定：${badSlots.join("、") || "無"}。`);
-
-    if (ch.d.C === 5 || ch.h.C === 5) {
-      add("hi", ["alert"], "五黃入中", `${ch.d.C === 5 ? "日" : "時"}盤五黃入中宮，此刻氣場混雜，宜守不宜攻。`);
-    }
-    if (r.per === 9) {
-      add("info", ["term"], "九運大勢", `現屬九運（2024–2043）：九紫當旺、一白生氣、八白退氣；疊加盤已將九運底盤計入。`);
-    }
+    add("ok", ["good","term"], "吉星時辰", `當日吉星入中（中宮 1/4/6/8/9）：${goodSlots.join("、") || "無"}。`);
+    add("mid", ["alert","term"], "慎用時辰", `當日中宮為 2/3/5/7 的時段，宜避免重要決定：${badSlots.join("、") || "無"}。`);
+    if (ch.d.C === 5 || ch.h.C === 5) add("hi", ["alert"], "五黃入中", `${ch.d.C === 5 ? "日" : "時"}盤五黃入中宮，此刻氣場混雜，宜守不宜攻。`);
+    if (r.per === 9) add("info", ["term"], "九運大勢", `現屬九運（2024–2043）：九紫當旺、一白生氣、八白退氣；疊加盤已將九運底盤計入。`);
     return A;
   }
 
-  // ==================== 4. 狀態與介面渲染 ====================
+  // ==================== 6. 狀態管理與渲染 ====================
   const state = {
-    y: 2026, m: 12, d: 23, h: 23, mi: 22,
+    y: 2026, m: 12, d: 25, h: 12, mi: 0,
     tz: 8,
-    late: false, // 預設 00:00 換日
+    late: false,
+    autoPopup: true,
     layoutMode: "standard",
     showPeriod: false,
     alertFilter: "all",
     selectedDir: null,
     calCollapsed: false,
     settingsOpen: false,
+    modalOpen: false,
     lastResult: null,
+    lastAlmanac: null,
     lastAlerts: []
   };
 
@@ -1497,15 +2222,12 @@
     let hy = "";
     for (let y = 1900; y <= 2100; y++) hy += `<option value="${y}">${y}年</option>`;
     document.getElementById("selYear").innerHTML = hy;
-
     let hm = "";
     for (let m = 1; m <= 12; m++) hm += `<option value="${m}">${m}月</option>`;
     document.getElementById("selMonth").innerHTML = hm;
-
     let hh = "";
     for (let h = 0; h < 24; h++) hh += `<option value="${h}">${pad(h)}時</option>`;
     document.getElementById("selHour").innerHTML = hh;
-
     let hmi = "";
     for (let m = 0; m < 60; m++) hmi += `<option value="${m}">${pad(m)}分</option>`;
     document.getElementById("selMin").innerHTML = hmi;
@@ -1527,7 +2249,7 @@
     document.getElementById("selMin").value = state.mi;
     document.getElementById("selTz").value = state.tz;
     document.getElementById("chkShowPeriod").checked = state.showPeriod;
-
+    document.getElementById("chkAutoPopup").checked = state.autoPopup;
     const lateVal = state.late ? "1" : "0";
     document.querySelectorAll("#lateSegMain button, #lateSegSettings button").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.late === lateVal);
@@ -1538,24 +2260,18 @@
     const dow = new Date(Date.UTC(y, m - 1, day)).getUTCDay();
     const isWeekend = dow === 0 || dow === 6;
     const J = jdn(y, m, day);
-    const inf = dayStarInfo(J, state.tz);
     const gz = gzName(dayIdx(J));
-    const term = termMap[y + "-" + m + "-" + day];
-    const lunar = term ? "" : getLunarInfo(y, m, day).short;
+    const termObj = termMap[`${y}-${m}-${day}`];
+    const lunar = getLunarInfo(y, m, day).short;
 
-    const cls = [
-      "cal-cell",
-      isMuted ? "muted" : "",
-      isWeekend ? "weekend" : "",
-      isSel ? "selected" : "",
-      isToday ? "today" : ""
-    ].filter(Boolean).join(" ");
-
+    const cls = ["cal-cell", isMuted ? "muted" : "", isWeekend ? "weekend" : "", isSel ? "selected" : "", isToday ? "today" : ""].filter(Boolean).join(" ");
     return `<div class="${cls}" data-y="${y}" data-m="${m}" data-d="${day}">
-      <span class="cal-day-num">${day}</span>
-      ${term ? `<span class="cal-term">${term}</span>` : `<span class="cal-lunar">${lunar}</span>`}
+      <div class="cal-row1">
+        <span class="cal-day-num">${day}</span>
+        ${termObj ? `<span class="cal-term-mini">${termObj.name}</span>` : ""}
+      </div>
+      <span class="cal-lunar">${lunar}</span>
       <span class="cal-gz">${gz}</span>
-      <span class="cal-star el-${inf.c}">${inf.c}${inf.yang ? "陽" : "陰"}</span>
     </div>`;
   }
 
@@ -1564,27 +2280,20 @@
     const firstDow = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
     const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
     const prevMonthDays = new Date(Date.UTC(y, m - 1, 0)).getUTCDate();
-
     const todayLoc = new Date(Date.now() + tz * 3600e3);
     const ty = todayLoc.getUTCFullYear(), tm = todayLoc.getUTCMonth() + 1, td = todayLoc.getUTCDate();
 
-    const termMapCur = getTermMap(y, tz);
-    const termMapPrev = getTermMap(m === 1 ? y - 1 : y, tz);
-    const termMapNext = getTermMap(m === 12 ? y + 1 : y, tz);
+    const termCur = getTermMap(y, tz);
+    const termPrev = getTermMap(m === 1 ? y - 1 : y, tz);
+    const termNext = getTermMap(m === 12 ? y + 1 : y, tz);
 
     let html = "";
     const py = m === 1 ? y - 1 : y, pm = m === 1 ? 12 : m - 1;
-    for (let i = firstDow - 1; i >= 0; i--) {
-      html += buildCalCell(py, pm, prevMonthDays - i, true, false, false, termMapPrev);
-    }
-    for (let day = 1; day <= daysInMonth; day++) {
-      html += buildCalCell(y, m, day, false, day === d, (y === ty && m === tm && day === td), termMapCur);
-    }
+    for (let i = firstDow - 1; i >= 0; i--) html += buildCalCell(py, pm, prevMonthDays - i, true, false, false, termPrev);
+    for (let day = 1; day <= daysInMonth; day++) html += buildCalCell(y, m, day, false, day === d, (y === ty && m === tm && day === td), termCur);
     const trailing = (7 - ((firstDow + daysInMonth) % 7)) % 7;
     const ny = m === 12 ? y + 1 : y, nm = m === 12 ? 1 : m + 1;
-    for (let day = 1; day <= trailing; day++) {
-      html += buildCalCell(ny, nm, day, true, false, false, termMapNext);
-    }
+    for (let day = 1; day <= trailing; day++) html += buildCalCell(ny, nm, day, true, false, false, termNext);
     document.getElementById("calGrid").innerHTML = html;
   }
 
@@ -1593,13 +2302,9 @@
       const n = chart[dir];
       const hl = state.selectedDir === dir ? "hl" : "";
       const cCls = dir === "C" ? "center-cell" : "";
-      const flag = n === 5 ? `<span class="pal-flag" title="五黃">⚠</span>`
-                 : n === 2 ? `<span class="pal-flag" title="二黑">▲</span>` : "";
+      const flag = n === 5 ? `<span class="pal-flag" title="五黃">⚠</span>` : n === 2 ? `<span class="pal-flag" title="二黑">▲</span>` : "";
       return `<div class="palace el-${n} ${cCls} ${hl}" data-dir="${dir}">
-        <span class="pal-dir">${DN[dir]}</span>
-        ${n}
-        <span class="pal-el">${DEL[dir]}</span>
-        ${flag}
+        <span class="pal-dir">${DN[dir]}</span>${n}<span class="pal-el">${DEL[dir]}</span>${flag}
       </div>`;
     }).join("");
   }
@@ -1607,22 +2312,15 @@
   function renderInspector(r) {
     const box = document.getElementById("palaceInspector");
     const dir = state.selectedDir;
-    if (!dir) {
-      box.classList.remove("show");
-      return;
-    }
-    const ch = r.charts;
-    const sc = r.sc[dir];
+    if (!dir) { box.classList.remove("show"); return; }
+    const ch = r.charts, sc = r.sc[dir];
     const starsHtml = FULL.map(([k, lbl]) => {
       const n = ch[k][dir];
       return `<span class="insp-chip">${lbl} <strong class="txt-${n}">${n} ${STAR[n]}（${STAR_EL[n]}）</strong></span>`;
     }).join("");
-
     const set = FULL.map(([k]) => ch[k][dir]);
     const combos = [];
-    PAIR.forEach(([[a, b], nm, ds2]) => {
-      if (set.includes(a) && set.includes(b)) combos.push(`<strong>${nm}</strong>（${ds2}）`);
-    });
+    PAIR.forEach(([[a, b], nm, ds2]) => { if (set.includes(a) && set.includes(b)) combos.push(`<strong>${nm}</strong>（${ds2}）`); });
 
     box.innerHTML = `
       <div class="insp-head">
@@ -1636,10 +2334,7 @@
       <div class="insp-combos">${combos.length ? "宮位星曜組合：" + combos.join("；") : "此宮位目前無特殊吉凶組合。"}</div>
     `;
     box.classList.add("show");
-    document.getElementById("closeInsp").onclick = () => {
-      state.selectedDir = null;
-      updateAll();
-    };
+    document.getElementById("closeInsp").onclick = () => { state.selectedDir = null; updateAll(); };
   }
 
   function renderAlerts() {
@@ -1650,37 +2345,170 @@
       el.innerHTML = `<div style="text-align:center;color:var(--light-mute);padding:20px;font-size:13px;">此分類目前無特別提示</div>`;
       return;
     }
-    el.innerHTML = list.map(a => `
-      <div class="alert-row ${a.t}">
-        <span class="alert-badge">${a.badge}</span>
-        <span>${a.x}</span>
-      </div>
-    `).join("");
+    el.innerHTML = list.map(a => `<div class="alert-row ${a.t}"><span class="alert-badge">${a.badge}</span><span>${a.x}</span></div>`).join("");
   }
 
+  // ==================== 7. 當日通勝與日盤小卡 Modal 渲染 ====================
+  function renderDayCardModal() {
+    const r = state.lastResult, alm = state.lastAlmanac;
+    if (!r || !alm) return;
+    const { y, m, d } = state;
+    const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+
+    document.getElementById("modalDateTitle").textContent = `${y}年${m}月${d}日 ${WEEKDAYS[dow]}`;
+    const termNote = alm.todayTerm
+      ? ` · ★ ${alm.todayTerm.name}${alm.todayTerm.isJie ? "（" + alm.todayTerm.time + "交節）" : ""}`
+      : (alm.nextTerm ? ` · 明日${alm.nextTerm.name}` : ` · ${r.latestTerm.name}後`);
+    document.getElementById("modalLunarSub").textContent = `農曆 ${alm.lunar.month}${alm.lunar.dayName}${alm.lunar.special ? "（" + alm.lunar.special + "）" : ""}${termNote}`;
+    document.getElementById("modalGzPill").innerHTML = `${gzHtml(r.yg, "年")} ${gzHtml(r.mg, "月")} ${gzHtml(r.dg, "日")} <span style="color:#6B7280;font-weight:500;">(沖${alm.clashBranch}·屬${alm.clashZodiac})</span>`;
+
+    const dChart = r.charts.d;
+    const d5Dir = DN[DIRS.find(dir => dChart[dir] === 5)];
+    const miniGridHtml = DIRS.map(dir => {
+      const n = dChart[dir];
+      return `<div class="mini-cell el-${n} ${dir === "C" ? "c" : ""}" title="${DN[dir]}：${n}">${n}</div>`;
+    }).join("");
+
+    // 禁忌檢核
+    const majorList = [];
+    if (alm.isSiJue) majorList.push(`四絕日（${alm.siJueReason}）`);
+    if (alm.isSiLi) majorList.push(`四離日（${alm.siLiReason}）`);
+    if (alm.isLiuXiong) majorList.push(`六凶日（${r.dg}）`);
+
+    const auxList = [];
+    if (alm.isTianSheDay) auxList.push("✨ 逢【天赦日】：百無禁忌、逢凶化吉之上吉日。");
+    if (alm.isSuiPo) auxList.push(`⚠️ 逢【歲破日】（日支沖年支${alm.ybChar}）：沖犯太歲，大事慎用。`);
+    if (alm.isSiFeiDay) auxList.push(`⚠️ 逢【正四廢日】（${r.dg}）：季節氣絕無力，大事忌用。`);
+    if (alm.isShaZG) auxList.push(`⚠️ 逢【煞入中宮日】（${r.dg}）：董公忌修造動土、入宅安葬。`);
+
+    const tabooHtml = majorList.length
+      ? `<div class="taboo-warn">⛔ 犯重大禁忌：${majorList.join("、")}，重要大事不宜取用。</div>`
+      : `<div class="taboo-ok">✓ 無犯四絕日／四離日／六凶日</div>`;
+
+    let specialMonthHtml = "";
+    if (alm.hasSpecialMonth) {
+      const parts = [];
+      if (alm.isQingming) parts.push(`清明月份（${alm.qmReasons.join("、")}）`);
+      if (alm.isLunarJuly) parts.push(`${alm.lunarJulyLabel}（傳統盂蘭／鬼月）`);
+      specialMonthHtml = `<div class="month-warn">⚠️ <strong>特殊月份提醒：</strong>此日適逢${parts.join("及")}，傳統習俗上喜慶與重要大事（開業、入伙、婚嫁、動土等）多有避忌，建議先與家人商議或另擇他月。</div>`;
+    }
+
+    // 現代事項適配標籤
+    const purposeHtml = PURPOSES.map(p => {
+      const ok = p.officers.includes(alm.officer);
+      if (ok && !alm.hasMajorTaboo) {
+        if (p.id !== "doctor" && alm.hasSpecialMonth) return `<span class="p-tag warn">${p.label} ⚠留意月份</span>`;
+        return `<span class="p-tag ok">✓ ${p.label}</span>`;
+      }
+      if (ok && alm.hasMajorTaboo) return `<span class="p-tag warn">${p.label} ⚠犯忌</span>`;
+      return `<span class="p-tag no">${p.label}</span>`;
+    }).join("");
+
+    document.getElementById("modalBody").innerHTML = `
+      <!-- 四格核心摘要 -->
+      <div class="m-core-grid">
+        <div class="m-core-item wide">
+          <div>
+            <div class="m-core-lbl">流日中宮飛星（${r.di_.yang ? "陽遁順飛" : "陰遁逆飛"}）</div>
+            <div class="m-core-val txt-${r.di_.c}" style="margin:2px 0;">${r.di_.c} · ${STAR[r.di_.c]}（${STAR_EL[r.di_.c]}）</div>
+            <div class="m-core-meta">流日五黃在<strong>${d5Dir}</strong> · 二黑在${DN[DIRS.find(dir => dChart[dir] === 2)]}</div>
+          </div>
+          <div class="mini-lo" aria-label="迷你日盤九宮格">${miniGridHtml}</div>
+        </div>
+
+        <div class="m-core-item">
+          <div class="m-core-lbl">建除十二日</div>
+          <div class="m-core-val">${alm.officer}日 <span class="pill ${alm.offInfo.tag === "黃道" ? "amber" : ""}">${alm.offInfo.tag}</span></div>
+          <div class="m-core-meta">${alm.mbChar}月 · ${alm.dbChar}日</div>
+        </div>
+
+        <div class="m-core-item">
+          <div class="m-core-lbl">董公擇日評級</div>
+          <div class="m-core-val"><span class="pill ${dgBadgeCls(alm.dg.lv)}" style="font-size:13px;padding:3px 10px;">${alm.dg.lv}</span></div>
+          <div class="m-core-meta">當月三煞：${alm.sanSha}</div>
+        </div>
+
+        <div class="m-core-item wide" style="padding:9px 11px;">
+          <div>
+            <div class="m-core-lbl">二十八宿</div>
+            <div class="m-core-val" style="font-size:15px;">${alm.starFull} <span class="pill ${alm.starMeta.lucky === "吉" ? "green" : "accent"}">${alm.starMeta.lucky}</span></div>
+            <div class="m-core-meta" style="margin-top:2px;">${alm.starMeta.desc}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 禁忌與特殊月份檢核 -->
+      ${tabooHtml}
+      ${specialMonthHtml}
+
+      <!-- 董公擇日評語 -->
+      <div class="m-card">
+        <div class="m-card-title">
+          <span>📜 《董公擇日》評語（${alm.mbChar}月・${alm.officer}日）</span>
+          <span class="pill ${dgBadgeCls(alm.dg.lv)}">${alm.dg.lv}</span>
+        </div>
+        <div style="font-size:13px;line-height:1.6;">${alm.dg.text}</div>
+        ${auxList.length ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:#7C4A1E;display:flex;flex-direction:column;gap:3px;">${auxList.map(x => `<div>${x}</div>`).join("")}</div>` : ""}
+      </div>
+
+      <!-- 建除十二日詳解與事項適配 -->
+      <div class="m-card">
+        <div class="m-card-title"><span>🧭 建除十二日：${alm.officer}日（${alm.offInfo.tag}）</span></div>
+        <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;">「${alm.offInfo.poem}」</div>
+        <div style="font-size:12px;color:var(--mute);">${alm.offInfo.modern}</div>
+        <div class="purpose-grid">${purposeHtml}</div>
+      </div>
+
+      <!-- 前往完整擇日小幫手入口 -->
+      <a class="m-cta-btn" href="https://seeingthesoul.github.io/goodday/" target="_blank" rel="noopener noreferrer">
+        📅 需要多年篩選與個人日主相沖擇日？前往「擇日小幫手」↗
+      </a>
+    `;
+  }
+
+  function openDayCardModal() {
+    renderDayCardModal();
+    state.modalOpen = true;
+    document.getElementById("dayCardModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDayCardModal() {
+    state.modalOpen = false;
+    document.getElementById("dayCardModal").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  // ==================== 8. 主渲染函式 ====================
   function updateAll() {
     syncControls();
     const { y, m, d, h, mi, tz, late } = state;
     const ms = Date.UTC(y, m - 1, d, h, mi) - tz * 3600e3;
     const r = calc(ms, tz, late);
+    const alm = getAlmanacDayInfo(r, y, m, d, tz);
     const alerts = analyze(r);
     state.lastResult = r;
+    state.lastAlmanac = alm;
     state.lastAlerts = alerts;
 
     // 1. 月曆
     renderCalendar();
 
-    // 2. 日期摘要
+    // 2. 選中日期摘要條
     const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
     document.getElementById("dateTitle").textContent = `${y}年${m}月${d}日 ${WEEKDAYS[dow]}`;
     document.getElementById("tagPeriod").textContent = `第${r.per}運`;
-    document.getElementById("tagDun").textContent = r.di_.yang ? "陽遁順飛" : "陰遁逆飛";
-    document.getElementById("tagTerm").textContent = `${r.latestTerm.name}後`;
+    document.getElementById("tagTerm").textContent = alm.todayTerm ? `★ ${alm.todayTerm.name}` : `${r.latestTerm.name}後`;
+    document.getElementById("lunarLine").textContent = `農曆：${r.yg}年 ${alm.lunar.month}${alm.lunar.dayName}${alm.lunar.special ? "（" + alm.lunar.special + "）" : ""} · ${pad(h)}:${pad(mi)}`;
 
-    const lunar = getLunarInfo(y, m, d);
-    document.getElementById("lunarLine").textContent = `農曆：${r.yg}年 ${lunar.month}${lunar.day} · ${pad(h)}:${pad(mi)}`;
+    document.getElementById("summaryTags").innerHTML = `
+      <span class="pill ${dgBadgeCls(alm.dg.lv)}">董公：${alm.dg.lv}</span>
+      <span class="pill">${alm.officer}日</span>
+      <span class="pill blue">${alm.starShort}宿</span>
+      <span class="pill el-${r.di_.c}" style="border:1px solid var(--el-bd);">日盤：${STAR_SHORT[r.di_.c]}·${r.di_.yang ? "陽遁" : "陰遁"}</span>
+    `;
 
-    // 3. 晚子時（23:00–23:59）提示膠囊
+    // 3. 晚子時提示膠囊
     const banner = document.getElementById("lateZiBanner");
     if (h === 23) {
       banner.className = "late-zi-banner show" + (late ? " next-day" : "");
@@ -1692,46 +2520,28 @@
     }
 
     // 4. 四柱干支卡片
-    const pillars = [
-      ["流年", r.yg, "年"],
-      ["流月", r.mg, "月"],
-      ["流日", r.dg, "日"],
-      ["流時", r.hg, "時"]
-    ];
+    const pillars = [["流年", r.yg, "年"], ["流月", r.mg, "月"], ["流日", r.dg, "日"], ["流時", r.hg, "時"]];
     document.getElementById("pillarsGrid").innerHTML = pillars.map(([lbl, gz, unit]) => `
-      <div class="pillar-card">
-        <span class="pillar-label">${lbl}</span>
-        <span class="pillar-val">${gzHtml(gz, unit)}</span>
-      </div>
+      <div class="pillar-card"><span class="pillar-label">${lbl}</span><span class="pillar-val">${gzHtml(gz, unit)}</span></div>
     `).join("");
 
-    // 5. 13 格緊湊時辰選擇列（顯示完整五行時干支 + 20x20 中宮星徽章）
-    const hrsHtml = HOUR_SLOTS.map(slot => {
+    // 5. 13 格時辰列
+    document.getElementById("hoursWrap").innerHTML = HOUR_SLOTS.map(slot => {
       const info = getSlotInfo(r.baseJ, tz, late, slot);
       let isActive = false;
-      if (slot.isLateZi) {
-        isActive = (h === 23);
-      } else if (slot.b === 0) {
-        isActive = (h === 0);
-      } else {
-        isActive = (h >= 1 && h < 23 && r.hb === slot.b);
-      }
-      return `
-        <div class="hour-card ${isActive ? "active" : ""}" data-seth="${slot.setH}" data-setmi="${slot.setMi}">
-          <span class="hour-range">${slot.range}${slot.tag ? ` <span class="hour-tag">${slot.tag[0]}</span>` : ""}</span>
-          <span class="hour-gz">${gzHtml(info.hg)}</span>
-          <span class="hour-badge solid-${info.hc}">${info.hc}</span>
-        </div>
-      `;
+      if (slot.isLateZi) isActive = (h === 23);
+      else if (slot.b === 0) isActive = (h === 0);
+      else isActive = (h >= 1 && h < 23 && r.hb === slot.b);
+      return `<div class="hour-card ${isActive ? "active" : ""}" data-seth="${slot.setH}" data-setmi="${slot.setMi}">
+        <span class="hour-range">${slot.range}${slot.tag ? ` <span class="hour-tag">${slot.tag[0]}</span>` : ""}</span>
+        <span class="hour-gz">${gzHtml(info.hg)}</span>
+        <span class="hour-badge solid-${info.hc}">${info.hc}</span>
+      </div>`;
     }).join("");
-    document.getElementById("hoursWrap").innerHTML = hrsHtml;
 
     // 6. 飛星九宮盤
-    const ch = r.charts;
-    const cfgs = [];
-    if (state.showPeriod) {
-      cfgs.push(["p", `第${r.per}運盤`, `三元運 · 中宮${ch.p.C}`]);
-    }
+    const ch = r.charts, cfgs = [];
+    if (state.showPeriod) cfgs.push(["p", `第${r.per}運盤`, `三元運 · 中宮${ch.p.C}`]);
     cfgs.push(
       ["y", gzHtml(r.yg, "年"), `流年 · 中宮${ch.y.C}`],
       ["m", gzHtml(r.mg, "月"), `流月 · 中宮${ch.m.C}`],
@@ -1742,40 +2552,37 @@
     gridEl.className = "charts-grid" + (state.layoutMode === "compact" ? " compact" : "");
     gridEl.innerHTML = cfgs.map(([k, title, sub]) => `
       <div class="chart-box">
-        <div class="chart-head">
-          <span class="chart-title">${title}</span>
-          <span class="pill chart-sub">${sub}</span>
-        </div>
+        <div class="chart-head"><span class="chart-title">${title}</span><span class="pill chart-sub">${sub}</span></div>
         <div class="luoshu">${renderPalaceBox(ch[k])}</div>
       </div>
     `).join("");
 
-    // 7. 宮位跨盤詳解條
+    // 7. 跨盤詳解條
     renderInspector(r);
 
     // 8. 疊加綜合盤
     document.getElementById("compGrid").innerHTML = DIRS.map(dir => {
       const sc = r.sc[dir];
-      const bg = sc >= 8 ? "#dcfce7" : sc >= 2 ? "#f0fdf4" : sc <= -8 ? "#fee2e2" : sc <= -2 ? "#fef2f2" : "#f5f4ef";
+      const bg = sc >= 8 ? "#DCFCE7" : sc >= 2 ? "#F0FDF4" : sc <= -8 ? "#FEE2E2" : sc <= -2 ? "#FEF2F2" : "#F5F2EB";
       const hl = state.selectedDir === dir ? "hl" : "";
       const nums = FULL.map(([k]) => `<span class="txt-${ch[k][dir]}">${ch[k][dir]}</span>`).join("");
-      return `
-        <div class="comp-pal ${hl}" style="background:${bg}" data-dir="${dir}">
-          <span class="pal-dir">${DN[dir]}</span>
-          <div class="comp-nums">${nums}</div>
-          <span class="comp-score">${sc > 0 ? "+" : ""}${sc}</span>
-        </div>
-      `;
+      return `<div class="comp-pal ${hl}" style="background:${bg}" data-dir="${dir}">
+        <span class="pal-dir">${DN[dir]}</span>
+        <div class="comp-nums">${nums}</div>
+        <span class="comp-score">${sc > 0 ? "+" : ""}${sc}</span>
+      </div>`;
     }).join("");
 
-    // 9. 自動分析列表
+    // 9. 自動分析
     renderAlerts();
+
+    // 若小卡正開啟則即時更新小卡內容
+    if (state.modalOpen) renderDayCardModal();
   }
 
-  // ==================== 5. 事件綁定 ====================
+  // ==================== 9. 事件綁定 ====================
   function shiftTime(deltaMs) {
-    const t = Date.UTC(state.y, state.m - 1, state.d, state.h, state.mi) + deltaMs;
-    const dt = new Date(t);
+    const dt = new Date(Date.UTC(state.y, state.m - 1, state.d, state.h, state.mi) + deltaMs);
     state.y = dt.getUTCFullYear();
     state.m = dt.getUTCMonth() + 1;
     state.d = dt.getUTCDate();
@@ -1805,7 +2612,7 @@
     document.getElementById("btnToggleCal").onclick = e => {
       state.calCollapsed = !state.calCollapsed;
       document.getElementById("calBodyWrap").classList.toggle("collapsed", state.calCollapsed);
-      e.currentTarget.textContent = state.calCollapsed ? "展開月曆 ▾" : "收合月曆 ▴";
+      e.currentTarget.textContent = state.calCollapsed ? "展開 ▾" : "收合 ▴";
     };
 
     const handleLateToggle = e => {
@@ -1817,6 +2624,7 @@
     document.getElementById("lateSegMain").onclick = handleLateToggle;
     document.getElementById("lateSegSettings").onclick = handleLateToggle;
 
+    document.getElementById("chkAutoPopup").onchange = e => { state.autoPopup = e.target.checked; };
     document.getElementById("prevMonth").onclick = () => shiftMonths(-1);
     document.getElementById("nextMonth").onclick = () => shiftMonths(1);
     document.getElementById("btnPrevDay").onclick = () => shiftTime(-86400e3);
@@ -1841,6 +2649,7 @@
     document.getElementById("selTz").onchange = e => { state.tz = +e.target.value; updateAll(); };
     document.getElementById("chkShowPeriod").onchange = e => { state.showPeriod = e.target.checked; updateAll(); };
 
+    // 點擊月曆格子：切換日期並依設定彈出當日通勝小卡
     document.getElementById("calGrid").onclick = e => {
       const cell = e.target.closest(".cal-cell");
       if (!cell) return;
@@ -1848,7 +2657,26 @@
       state.m = +cell.dataset.m;
       state.d = +cell.dataset.d;
       updateAll();
+      if (state.autoPopup) openDayCardModal();
     };
+
+    document.getElementById("dateSummaryTrigger").onclick = openDayCardModal;
+    document.getElementById("btnOpenDayCard").onclick = openDayCardModal;
+
+    // 小卡 Modal 控制
+    document.getElementById("btnCloseModal").onclick = closeDayCardModal;
+    document.getElementById("dayCardModal").onclick = e => {
+      if (e.target.id === "dayCardModal") closeDayCardModal();
+    };
+    document.getElementById("btnModalPrev").onclick = () => shiftTime(-86400e3);
+    document.getElementById("btnModalNext").onclick = () => shiftTime(86400e3);
+    document.getElementById("btnModalCharts").onclick = () => {
+      closeDayCardModal();
+      document.getElementById("chartsSection").scrollIntoView({ behavior: "smooth" });
+    };
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && state.modalOpen) closeDayCardModal();
+    });
 
     document.getElementById("hoursWrap").onclick = e => {
       const card = e.target.closest(".hour-card");
@@ -1889,7 +2717,6 @@
     };
   }
 
-  // 初始化啟動
   initDropdowns();
   setNow();
   bindEvents();
